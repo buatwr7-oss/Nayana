@@ -3,9 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nayana Web Studio | Jasa Pembuatan Website Profesional & Kostum</title>
-    <meta name="description" content="Nayana Web Studio — Jasa pembuatan website cepat, ringan, dan tanpa biaya bulanan server di Garut & seluruh Indonesia. Spesialis Web Sekolah, CBT Ujian, Web Kasir, Undangan Digital & Web Kostum.">
+    <title>Nayana Web Studio | Jasa Pembuatan Website Profesional &amp; Kostum</title>
+    <meta name="description" content="Nayana Web Studio — Jasa pembuatan website cepat, ringan, dan tanpa biaya bulanan server di Garut &amp; seluruh Indonesia. Spesialis Web Sekolah, CBT Ujian, Web Kasir, Undangan Digital &amp; Web Kostum.">
     
+    <!-- Favicon (Menggunakan favicon.png lokal dengan fallback ikon SVG agar bebas error 404) -->
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M20 44V20l24 24V20' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+    <!-- Open Graph / Social Share Thumbnail (WhatsApp, Facebook, LinkedIn, Telegram) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nayana Web Studio">
+    <meta property="og:url" content="https://buatwr7-oss.github.io/Nayana/">
+    <meta property="og:title" content="Nayana Web Studio | Jasa Pembuatan Website Sekolah, UMKM &amp; Kostum">
+    <meta property="og:description" content="Solusi website cepat, ringan, dan tanpa biaya bulanan server. Terintegrasi Google Sheets &amp; Firebase untuk Sekolah, Kasir UMKM, Undangan Nikah, dan Web Kostum.">
+    <meta property="og:image" content="https://buatwr7-oss.github.io/Nayana/thumbnail.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nayana Web Studio | Jasa Pembuatan Website Profesional &amp; Kostum">
+    <meta name="twitter:description" content="Jasa pembuatan website cepat, ringan, dan tanpa biaya bulanan server di Garut &amp; seluruh Indonesia.">
+    <meta name="twitter:image" content="https://buatwr7-oss.github.io/Nayana/thumbnail.jpg">
+
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,15 +111,15 @@
     <!-- NAVBAR -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-2.5 group min-h-[44px]">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-700 transition shrink-0">
+            <div class="flex justify-between items-center py-3.5 sm:py-4 min-h-[68px] gap-3">
+                <!-- Brand Logo (Lega dan tidak terpotong di layar HP maupun Desktop) -->
+                <a href="#" class="flex items-center gap-3 group min-h-[44px] min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-700 transition shrink-0">
                         <i class="ph-bold ph-code text-xl"></i>
                     </div>
-                    <div>
-                        <span class="font-heading font-bold text-base sm:text-lg text-slate-900 tracking-tight block leading-none">Nayana Web Studio</span>
-                        <span class="text-[11px] font-medium text-emerald-700 tracking-wide">Solusi Web Sekolah, UMKM &amp; Kostum</span>
+                    <div class="min-w-0">
+                        <span class="font-heading font-bold text-base sm:text-lg text-slate-900 tracking-tight block leading-snug truncate">Nayana Web Studio</span>
+                        <span class="text-[11px] sm:text-xs font-medium text-emerald-700 tracking-wide block leading-tight mt-0.5 truncate">Solusi Web Sekolah, UMKM &amp; Kostum</span>
                     </div>
                 </a>
 
@@ -110,13 +131,12 @@
                     <a href="#kalkulator" class="hover:text-emerald-700 transition py-2">Estimasi Biaya</a>
                 </nav>
 
-                <!-- CTA Button & Mobile Menu Toggle -->
-                <div class="flex items-center gap-2">
+                <!-- CTA Button (Desktop) & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2 shrink-0">
                     <button onclick="openDirectWA('Halo Nayana Web Studio, saya tertarik untuk konsultasi pembuatan website.')" 
-                        class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 min-h-[44px] rounded-xl shadow-sm transition active:scale-95">
+                        class="hidden sm:inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 min-h-[44px] rounded-xl shadow-sm transition active:scale-95">
                         <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-                        <span class="hidden sm:inline">Konsultasi Gratis</span>
-                        <span class="sm:hidden">Chat WA</span>
+                        <span>Konsultasi Gratis</span>
                     </button>
 
                     <!-- Mobile Hamburger Button -->
@@ -147,6 +167,13 @@
                     <i class="ph-duotone ph-calculator text-lg text-emerald-600"></i>
                     <span>Simulasi Estimasi Biaya</span>
                 </a>
+                <div class="pt-2">
+                    <button onclick="closeMobileMenu(); openDirectWA('Halo Nayana Web Studio, saya tertarik untuk konsultasi pembuatan website.');" 
+                        class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 min-h-[46px] rounded-xl shadow-sm transition active:scale-95">
+                        <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                        <span>Konsultasi Gratis via WhatsApp</span>
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
