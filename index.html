@@ -3,38 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nayana Web Studio | Jasa Pembuatan Website Profesional &amp; Kostum</title>
-    <meta name="description" content="Nayana Web Studio — Jasa pembuatan website cepat, ringan, dan tanpa biaya bulanan server di Garut &amp; seluruh Indonesia. Spesialis Web Sekolah, CBT Ujian, Web Kasir, Undangan Digital &amp; Web Kostum.">
-    
-    <!-- Favicon (Menggunakan favicon.png lokal dengan fallback ikon SVG agar bebas error 404) -->
-    <link rel="icon" type="image/png" href="./favicon.png">
-    <link rel="apple-touch-icon" href="./favicon.png">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M20 44V20l24 24V20' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <title>Nayana Web Studio | Jasa Pembuatan Website Sekolah, UMKM &amp; Kostum</title>
+    <meta name="description" content="Nayana Web Studio di Garut melayani pembuatan website cepat, ringan, dan tanpa biaya bulanan server untuk Sekolah, CBT Ujian, Kasir UMKM, Undangan Digital, dan Web Kostum.">
 
-    <!-- Open Graph / Social Share Thumbnail (WhatsApp, Facebook, LinkedIn, Telegram) -->
+    <!-- Favicon inline SVG (bebas request 404 jika file gambar belum tersedia) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f46'/%3E%3Cpath d='M20 44V20l24 24V20' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+    <!-- Open Graph / Social Share -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Nayana Web Studio">
     <meta property="og:url" content="https://buatwr7-oss.github.io/Nayana/">
     <meta property="og:title" content="Nayana Web Studio | Jasa Pembuatan Website Sekolah, UMKM &amp; Kostum">
-    <meta property="og:description" content="Solusi website cepat, ringan, dan tanpa biaya bulanan server. Terintegrasi Google Sheets &amp; Firebase untuk Sekolah, Kasir UMKM, Undangan Nikah, dan Web Kostum.">
+    <meta property="og:description" content="Solusi website cepat, ringan, dan tanpa biaya bulanan server. Terintegrasi Google Sheets dan Firebase untuk Sekolah, Kasir UMKM, Undangan Nikah, dan Web Kostum.">
     <meta property="og:image" content="https://buatwr7-oss.github.io/Nayana/thumbnail.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="320">
+    <meta property="og:image:height" content="180">
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Nayana Web Studio | Jasa Pembuatan Website Profesional &amp; Kostum">
-    <meta name="twitter:description" content="Jasa pembuatan website cepat, ringan, dan tanpa biaya bulanan server di Garut &amp; seluruh Indonesia.">
+    <meta name="twitter:description" content="Jasa pembuatan website cepat, ringan, dan tanpa biaya bulanan server di Garut untuk seluruh Indonesia.">
     <meta name="twitter:image" content="https://buatwr7-oss.github.io/Nayana/thumbnail.jpg">
 
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Bricolage Grotesque & IBM Plex Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
@@ -43,8 +41,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                        heading: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         emerald: {
@@ -58,6 +56,7 @@
                             700: '#047857',
                             800: '#065f46',
                             900: '#064e3b',
+                            950: '#022c22',
                         }
                     }
                 }
@@ -66,24 +65,21 @@
     </script>
 
     <style>
-        /* Custom subtle animations and scrollbar */
-        html, body {
-            overflow-x: hidden;
-            max-width: 100%;
+        body {
+            overflow-x: clip;
         }
-        .hero-mountain-bg {
-            background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 55%, #ffffff 100%);
+        .hero-surface {
+            background-color: #f3f1eb;
+            background-image: linear-gradient(180deg, #ecf5ef 0%, #f7f6f2 72%, #f7f6f2 100%);
         }
-        .card-hover {
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Visible keyboard focus ring across all interactive controls */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #047857;
+            outline-offset: 2px;
         }
-        @media (hover: hover) {
-            .card-hover:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 12px 28px -6px rgba(6, 78, 59, 0.12);
-            }
-        }
-        /* Hide scrollbar for horizontal category pills on mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -91,213 +87,364 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+<body class="bg-[#f7f6f2] text-zinc-800 antialiased selection:bg-emerald-800 selection:text-white">
 
     <!-- =====================================================================
-         KONFIGURASI UTAMA (UBAH NOMOR WHATSAPP ANDA DI SINI)
+         KONFIGURASI UTAMA (WAJIB DIGANTI DENGAN NOMOR WHATSAPP AKTIF ANDA)
          ===================================================================== -->
     <script>
         const CONFIG = {
-            // Ganti dengan nomor WhatsApp aktif Anda (awali dengan 62, tanpa tanda + atau spasi)
+            // PLACEHOLDER: Ganti dengan nomor WhatsApp aktif Anda (awali dengan 62, tanpa + atau spasi)
             whatsappNumber: "6281234567890",
             brandName: "Nayana Web Studio",
             ownerName: "Ahmad Qabil Jaelani",
-            location: "Garut, Jawa Barat"
+            location: "Garut, Jawa Barat",
+
+            // PLACEHOLDER DATA BISNIS (silakan sesuaikan dengan kondisi nyata Anda)
+            slotStatus: "2 slot minggu ini (contoh)",
+            dpScheme: "DP 50% di awal, pelunasan 50% setelah link demo disetujui",
+            timelineRange: "1 jam - 7 hari kerja tergantung jenis website",
+            warrantyText: "Garansi perbaikan bug 30 hari setelah serah terima",
+            invoiceNote: "Tersedia nota / kuitansi PDF sederhana untuk arsip bendahara sekolah atau pembukuan UMKM",
+
+            // PAKET BUNDLING HEMAT (menggabungkan layanan yang saling melengkapi)
+            bundles: [
+                {
+                    id: "bundle-sekolah-ppdb",
+                    badge: "Bundling Sekolah",
+                    title: "Paket Sekolah Siap PPDB",
+                    desc: "Gabungan Web Profil Sekolah (+ SEO) dan Web SPMB / PPDB Online berbasis Google Sheets. Materi, logo, dan domain .sch.id disiapkan pihak sekolah.",
+                    normalPrice: "Rp1.400.000",
+                    bundlePrice: "Mulai Rp1.150.000",
+                    savings: "Hemat Rp250 rb",
+                    isPlaceholder: false
+                },
+                {
+                    id: "bundle-sekolah-lengkap",
+                    badge: "Bundling Sekolah 3-in-1",
+                    title: "Paket Sekolah Lengkap (Profil + SPMB + SKL)",
+                    desc: "Gabungan Web Profil Sekolah (+ SEO), Sistem SPMB / PPDB Online, dan Web Pengumuman Kelulusan & Cetak SKL dalam satu alur terpadu.",
+                    normalPrice: "Rp1.800.000",
+                    bundlePrice: "Mulai Rp1.450.000",
+                    savings: "Hemat Rp350 rb",
+                    isPlaceholder: false
+                },
+                {
+                    id: "bundle-umkm-online",
+                    badge: "Bundling UMKM",
+                    title: "Paket UMKM Online & Order WA",
+                    desc: "Gabungan Landing Page UMKM / Jasa (profil + Google Maps) dan Web Menu Kedai atau Katalog Toko WA (input awal maks. 15-20 item).",
+                    normalPrice: "Rp550.000",
+                    bundlePrice: "Mulai Rp450.000",
+                    savings: "Hemat Rp100 rb",
+                    isPlaceholder: false
+                },
+                {
+                    id: "bundle-umkm-kasir",
+                    badge: "Bundling Kedai / Toko",
+                    title: "Paket Kedai / Toko Full Sistem",
+                    desc: "Gabungan Web Menu/Katalog WA untuk pembeli dan Web Kasir (POS) & Stok untuk operasional kasir serta pantau omzet harian.",
+                    normalPrice: "Rp1.100.000",
+                    bundlePrice: "Mulai Rp950.000",
+                    savings: "Hemat Rp150 rb",
+                    isPlaceholder: false
+                },
+                {
+                    id: "bundle-acara-resepsi",
+                    badge: "Bundling Acara",
+                    title: "Paket Acara / Resepsi Praktis",
+                    desc: "Gabungan Web Undangan Nikah & Wishlist Kado dengan Web Buku Tamu & Check-in QR untuk pendataan tamu hadir otomatis di Sheets.",
+                    normalPrice: "Rp300.000",
+                    bundlePrice: "Mulai Rp240.000",
+                    savings: "Hemat Rp60 rb",
+                    isPlaceholder: false
+                }
+            ],
+
+            // ULASAN KLIEN NYATA
+            testimonials: [
+                {
+                    clientName: "Neneng Teti Cahyani",
+                    role: "Kepala Sekolah, SMK Wiraguna Limbangan",
+                    project: "Web Profil Sekolah",
+                    quote: "Website profil sekolah kami kini tampil jauh lebih modern, informatif, dan mudah diakses oleh calon siswa maupun orang tua. Proses pengerjaannya cepat, komunikatif, dan tampilannya benar-benar sesuai dengan identitas SMK Wiraguna Limbangan.",
+                    isPlaceholder: false
+                },
+                {
+                    clientName: "Dhillah Karina",
+                    role: "Bidang Kesiswaan, SMK Wiraguna Limbangan",
+                    project: "Web Tata Tertib (Tatib) Sekolah",
+                    quote: "Semenjak menggunakan sistem web tata tertib dan poin siswa ini, rekapitulasi kedisiplinan di bagian kesiswaan jadi jauh lebih rapi dan praktis. Guru bisa langsung input data dari HP tanpa harus repot mencatat manual lagi di buku.",
+                    isPlaceholder: false
+                },
+                {
+                    clientName: "Aulia Rahmi Sanfitriani",
+                    role: "Mempelai / Klien Undangan Digital (Garut)",
+                    project: "Web Undangan Pernikahan Digital",
+                    quote: "Desain undangan digitalnya estetik, responsif pas dibuka di HP tamu, dan fiturnya lengkap banget, mulai dari hitung mundur acara, navigasi peta lokasi, sampai buku tamu ucapan. Praktis disebar lewat WhatsApp dan banyak tamu yang memuji tampilannya.",
+                    isPlaceholder: false
+                }
+            ]
         };
     </script>
 
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100">
+    <header class="sticky top-0 z-50 bg-[#f7f6f2] border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-3.5 sm:py-4 min-h-[68px] gap-3">
-                <!-- Brand Logo (Lega dan tidak terpotong di layar HP maupun Desktop) -->
+            <div class="flex justify-between items-center py-3 min-h-[68px] gap-3">
+                <!-- Brand Logo -->
                 <a href="#" class="flex items-center gap-3 group min-h-[44px] min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-700 transition shrink-0">
-                        <i class="ph-bold ph-code text-xl"></i>
-                    </div>
+                    <span class="w-9 h-9 rounded-lg bg-emerald-800 text-white flex items-center justify-center group-hover:bg-emerald-900 transition-colors shrink-0 font-heading font-extrabold text-lg" aria-hidden="true">
+                        N
+                    </span>
                     <div class="min-w-0">
-                        <span class="font-heading font-bold text-base sm:text-lg text-slate-900 tracking-tight block leading-snug truncate">Nayana Web Studio</span>
-                        <span class="text-[11px] sm:text-xs font-medium text-emerald-700 tracking-wide block leading-tight mt-0.5 truncate">Solusi Web Sekolah, UMKM &amp; Kostum</span>
+                        <span class="font-heading font-bold text-base sm:text-lg text-zinc-900 tracking-tight block leading-snug truncate">Nayana Web Studio</span>
+                        <span class="text-xs font-medium text-stone-600 block leading-tight truncate">Garut, Jawa Barat</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                    <a href="#keunggulan" class="hover:text-emerald-700 transition py-2">Keunggulan</a>
-                    <a href="#katalog" class="hover:text-emerald-700 transition py-2">Katalog Jasa</a>
-                    <a href="#portofolio" class="hover:text-emerald-700 transition py-2">Portofolio Nyata</a>
-                    <a href="#kalkulator" class="hover:text-emerald-700 transition py-2">Estimasi Biaya</a>
+                <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+                    <a href="#keunggulan" class="hover:text-emerald-800 transition-colors py-2">Arsitektur</a>
+                    <a href="#katalog" class="hover:text-emerald-800 transition-colors py-2">Katalog &amp; Harga</a>
+                    <a href="#portofolio" class="hover:text-emerald-800 transition-colors py-2">Portofolio Live</a>
+                    <a href="#cara-pesan" class="hover:text-emerald-800 transition-colors py-2">Cara Pesan &amp; FAQ</a>
+                    <a href="#kalkulator" class="hover:text-emerald-800 transition-colors py-2">Estimasi Biaya</a>
                 </nav>
 
                 <!-- CTA Button (Desktop) & Mobile Menu Toggle -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openDirectWA('Halo Nayana Web Studio, saya tertarik untuk konsultasi pembuatan website.')" 
-                        class="hidden sm:inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 min-h-[44px] rounded-xl shadow-sm transition active:scale-95">
-                        <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                    <button type="button" onclick="openDirectWA('Halo Nayana Web Studio, saya tertarik untuk konsultasi pembuatan website.')"
+                        class="hidden sm:inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-4 min-h-[44px] rounded-lg transition-colors active:translate-y-px">
+                        <i class="ph-fill ph-whatsapp-logo text-lg" aria-hidden="true"></i>
                         <span>Konsultasi Gratis</span>
                     </button>
 
                     <!-- Mobile Hamburger Button -->
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi" aria-expanded="false"
-                        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition active:scale-95">
-                        <i id="mobile-menu-icon" class="ph-bold ph-list text-xl"></i>
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobile-menu"
+                        class="md:hidden inline-flex items-center justify-center gap-1.5 px-3 min-h-[44px] rounded-lg border border-stone-300 bg-white text-zinc-800 hover:bg-stone-100 transition-colors text-sm font-medium">
+                        <i id="mobile-menu-icon" class="ph-bold ph-list text-lg" aria-hidden="true"></i>
+                        <span>Menu</span>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Dropdown Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-emerald-100 px-4 pt-2 pb-5 shadow-lg">
-            <nav class="flex flex-col space-y-1 text-sm font-semibold text-slate-700">
-                <a href="#keunggulan" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
-                    <i class="ph-duotone ph-sparkle text-lg text-emerald-600"></i>
-                    <span>Keunggulan Teknis</span>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-5 shadow-md">
+            <nav aria-label="Navigasi mobile" class="flex flex-col space-y-1 text-sm font-semibold text-zinc-800">
+                <a href="#keunggulan" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-stone-100 hover:text-emerald-800 transition-colors">
+                    <i class="ph ph-shield-check text-lg text-emerald-800" aria-hidden="true"></i>
+                    <span>Arsitektur &amp; Keunggulan</span>
                 </a>
-                <a href="#katalog" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
-                    <i class="ph-duotone ph-squares-four text-lg text-emerald-600"></i>
-                    <span>Katalog Jasa Website</span>
+                <a href="#katalog" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-stone-100 hover:text-emerald-800 transition-colors">
+                    <i class="ph ph-squares-four text-lg text-emerald-800" aria-hidden="true"></i>
+                    <span>Katalog &amp; Harga Layanan</span>
                 </a>
-                <a href="#portofolio" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
-                    <i class="ph-duotone ph-browser text-lg text-emerald-600"></i>
+                <a href="#portofolio" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-stone-100 hover:text-emerald-800 transition-colors">
+                    <i class="ph ph-browser text-lg text-emerald-800" aria-hidden="true"></i>
                     <span>Portofolio Nyata &amp; Live Demo</span>
                 </a>
-                <a href="#kalkulator" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition">
-                    <i class="ph-duotone ph-calculator text-lg text-emerald-600"></i>
+                <a href="#cara-pesan" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-stone-100 hover:text-emerald-800 transition-colors">
+                    <i class="ph ph-list-checks text-lg text-emerald-800" aria-hidden="true"></i>
+                    <span>Cara Pesan, Syarat &amp; FAQ</span>
+                </a>
+                <a href="#kalkulator" onclick="closeMobileMenu()" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-stone-100 hover:text-emerald-800 transition-colors">
+                    <i class="ph ph-calculator text-lg text-emerald-800" aria-hidden="true"></i>
                     <span>Simulasi Estimasi Biaya</span>
                 </a>
                 <div class="pt-2">
-                    <button onclick="closeMobileMenu(); openDirectWA('Halo Nayana Web Studio, saya tertarik untuk konsultasi pembuatan website.');" 
-                        class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 min-h-[46px] rounded-xl shadow-sm transition active:scale-95">
-                        <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-                        <span>Konsultasi Gratis via WhatsApp</span>
+                    <button type="button" onclick="closeMobileMenu(); openDirectWA('Halo Nayana Web Studio, saya tertarik untuk konsultasi pembuatan website.');"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-4 min-h-[46px] rounded-lg transition-colors">
+                        <i class="ph-fill ph-whatsapp-logo text-lg" aria-hidden="true"></i>
+                        <span>Konsultasi via WhatsApp</span>
                     </button>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- HERO SECTION WITH NATURE / MOUNTAIN FLAT DESIGN -->
-    <section class="relative hero-mountain-bg pt-10 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
-        <!-- Decorative Sun & Clouds (Flat Vector Style) -->
+    <!-- HERO SECTION -->
+    <section class="relative hero-surface pt-10 pb-24 sm:pt-14 sm:pb-32 border-b border-stone-200 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl mx-auto text-center">
-                <!-- Location & Status Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-200 shadow-xs text-emerald-800 text-xs sm:text-sm font-medium mb-5 sm:mb-6">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                    <span>Berbasis di Garut, Jawa Barat • Melayani Seluruh Indonesia</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Column: Offer & Primary Action -->
+                <div class="lg:col-span-7">
+                    <p class="text-sm font-medium text-emerald-800 mb-3">
+                        Studio Web Garut, melayani sekolah, UMKM, dan acara di seluruh Indonesia
+                    </p>
+
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-5xl text-zinc-900 tracking-tight leading-[1.14] mb-4 sm:mb-5">
+                        Website cepat dan ringan tanpa biaya sewa server bulanan.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-700 leading-relaxed mb-7 max-w-2xl">
+                        Dibangun dengan kode statis modern yang terhubung langsung ke <strong>Google Sheets</strong> atau <strong>Firebase</strong>. Praktis untuk sistem sekolah, kasir toko, hingga undangan digital, dan mudah dikelola sendiri.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <a href="#katalog" class="inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-6 min-h-[48px] rounded-lg transition-colors active:translate-y-px">
+                            <span>Lihat Katalog &amp; Harga</span>
+                            <i class="ph-bold ph-arrow-down text-base" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" onclick="openDirectWA('Halo tim Nayana Web Studio, saya ingin tanya-tanya tentang jasa pembuatan website.')"
+                            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-100 text-zinc-900 border border-stone-300 font-semibold px-6 min-h-[48px] rounded-lg transition-colors active:translate-y-px">
+                            <i class="ph-fill ph-whatsapp-logo text-xl text-emerald-700" aria-hidden="true"></i>
+                            <span>Konsultasi via WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- Technical Spec Strip -->
+                    <dl class="mt-8 pt-6 border-t border-stone-300/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                        <div>
+                            <dt class="text-xs text-stone-500">Biaya Server</dt>
+                            <dd class="font-semibold text-zinc-900 mt-0.5 tabular-nums">Rp0 / bulan</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs text-stone-500">Opsi Database</dt>
+                            <dd class="font-semibold text-zinc-900 mt-0.5">Sheets &amp; Firebase</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs text-stone-500">Domain Resmi</dt>
+                            <dd class="font-semibold text-zinc-900 mt-0.5">.sch.id / .com / .id</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs text-stone-500">Status Antrean</dt>
+                            <dd id="hero-slot-status" class="font-semibold text-zinc-900 mt-0.5 text-xs sm:text-sm">2 slot minggu ini</dd>
+                        </div>
+                    </dl>
                 </div>
 
-                <!-- Main Headline -->
-                <h1 class="font-heading font-extrabold text-[28px] sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.2] sm:leading-[1.15] mb-4 sm:mb-5">
-                    Jasa Pembuatan Website <span class="text-emerald-700">Cepat, Ringan</span> &amp; Tanpa Biaya Bulanan Server
-                </h1>
-
-                <!-- Subheadline -->
-                <p class="text-sm sm:text-lg text-slate-600 leading-relaxed mb-7 sm:mb-8 max-w-2xl mx-auto px-1">
-                    Solusi digital praktis untuk <strong>Sekolah, UMKM, hingga Acara Personal</strong>. Dibangun dengan arsitektur web modern yang terintegrasi langsung dengan <strong>Google Sheets</strong> &amp; <strong>Firebase</strong>—ringan diakses, aman, dan mudah dikelola sendiri.
-                </p>
-
-                <!-- Hero Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5">
-                    <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 min-h-[48px] rounded-xl shadow-md shadow-emerald-600/20 transition active:scale-95">
-                        <i class="ph-bold ph-squares-four text-lg"></i>
-                        <span>Lihat Katalog Layanan</span>
-                    </a>
-                    <button onclick="openDirectWA('Halo tim Nayana Web Studio, saya ingin tanya-tanya tentang jasa pembuatan website.')" 
-                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold px-7 min-h-[48px] rounded-xl shadow-xs transition active:scale-95">
-                        <i class="ph-fill ph-whatsapp-logo text-xl text-emerald-600"></i>
-                        <span>Konsultasi via WhatsApp</span>
-                    </button>
-                </div>
-
-                <!-- Tech Stack Trust Pills -->
-                <div class="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-emerald-200/60 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-8 text-xs sm:text-sm font-medium text-slate-600">
-                    <div class="flex items-center gap-1.5">
-                        <i class="ph-fill ph-check-circle text-emerald-600 text-base"></i>
-                        <span>HTML5 / JS Modern</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <i class="ph-fill ph-table text-emerald-600 text-base"></i>
-                        <span>Database Google Sheets</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <i class="ph-fill ph-fire text-amber-500 text-base"></i>
-                        <span>Firebase Real-Time</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <i class="ph-fill ph-globe text-emerald-600 text-base"></i>
-                        <span>Support Domain .sch.id / .com</span>
+                <!-- Right Column: Concrete Studio Proof Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="bg-stone-100 border-b border-stone-200 px-4 py-2.5 flex items-center justify-between text-xs text-stone-600">
+                            <span class="font-medium text-zinc-800">Contoh Proyek Terpasang</span>
+                            <span class="font-mono text-[11px] text-stone-500">HTML5 + Sheets / Firebase</span>
+                        </div>
+                        <div class="divide-y divide-stone-200">
+                            <a href="https://buatwr7-oss.github.io/webutama/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-stone-50 transition-colors group">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-zinc-900 group-hover:text-emerald-800 truncate">Web Utama SMK Wiraguna Limbangan</p>
+                                    <p class="text-xs text-stone-500 truncate">Profil jurusan, galeri, dan SEO sekolah</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-800 shrink-0 inline-flex items-center gap-1">
+                                    Demo <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                            <a href="https://buatwr7-oss.github.io/SPMB/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-stone-50 transition-colors group">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-zinc-900 group-hover:text-emerald-800 truncate">Sistem SPMB / PPDB Online</p>
+                                    <p class="text-xs text-stone-500 truncate">Pendaftaran siswa baru dari HP ke Google Sheets</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-800 shrink-0 inline-flex items-center gap-1">
+                                    Demo <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                            <a href="https://buatwr7-oss.github.io/kedai/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-stone-50 transition-colors group">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-zinc-900 group-hover:text-emerald-800 truncate">Web Menu Kedai &amp; Order WhatsApp</p>
+                                    <p class="text-xs text-stone-500 truncate">Pilih topping, hitung otomatis, kirim ke kasir</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-800 shrink-0 inline-flex items-center gap-1">
+                                    Demo <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                            <a href="https://buatwr7-oss.github.io/nikahan/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-stone-50 transition-colors group">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-semibold text-zinc-900 group-hover:text-emerald-800 truncate">Undangan Nikah &amp; Wishlist Kado</p>
+                                    <p class="text-xs text-stone-500 truncate">Stok kado berkurang otomatis via Google Sheets</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-800 shrink-0 inline-flex items-center gap-1">
+                                    Demo <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="bg-stone-50 border-t border-stone-200 px-4 py-2.5 flex items-center justify-between text-xs">
+                            <span class="text-stone-600">Total 8 studi kasus siap dibuka</span>
+                            <a href="#portofolio" class="font-semibold text-emerald-800 hover:underline">Lihat semua portofolio</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Flat-Design Mountain Silhouette SVG (Garut Nature Vibe) -->
+        <!-- Siluet Pegunungan Garut (Identitas Lokal) -->
         <div class="absolute bottom-0 left-0 right-0 w-full pointer-events-none select-none overflow-hidden leading-none">
-            <svg class="w-full h-20 sm:h-36 md:h-44" viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <!-- Back Mountain Layer (Soft Emerald) -->
-                <path d="M0 140L180 65L390 135L640 40L910 130L1180 55L1440 125V200H0V140Z" fill="#a7f3d0" fill-opacity="0.55"/>
-                <!-- Middle Mountain Layer -->
-                <path d="M0 165L260 95L520 155L810 75L1100 150L1320 90L1440 135V200H0V165Z" fill="#6ee7b7" fill-opacity="0.45"/>
-                <!-- Foreground Hills transitioning cleanly into white/slate-50 -->
-                <path d="M0 175C240 145 480 195 720 170C960 145 1200 185 1440 165V200H0V175Z" fill="#f8fafc"/>
+            <svg class="w-full h-16 sm:h-28 md:h-32" viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 112L180 52L390 108L640 32L910 104L1180 44L1440 100V160H0V112Z" fill="#065f46" fill-opacity="0.10"/>
+                <path d="M0 132L260 76L520 124L810 60L1100 120L1320 72L1440 108V160H0V132Z" fill="#065f46" fill-opacity="0.16"/>
+                <path d="M0 142C240 118 480 156 720 136C960 116 1200 148 1440 132V160H0V142Z" fill="#ffffff"/>
             </svg>
         </div>
     </section>
 
     <!-- KEUNGGULAN TEKNIS SECTION -->
-    <section id="keunggulan" class="py-12 sm:py-20 bg-slate-50 scroll-mt-16">
+    <section id="keunggulan" class="py-14 sm:py-20 bg-white border-b border-stone-200 scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
-                <span class="text-emerald-700 font-semibold text-xs uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full">Keunggulan Teknis</span>
-                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900 mt-3">Kenapa Memilih Arsitektur Web Kami?</h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-2">Dirancang agar efisien biaya operasional tanpa mengorbankan kecepatan maupun kemudahan pengelolaan data.</p>
+            <div class="max-w-2xl mb-10 sm:mb-12">
+                <p class="text-sm font-semibold text-emerald-800 mb-1.5">Arsitektur Sistem</p>
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-zinc-900">Efisien biaya operasional tanpa mengorbankan kecepatan</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2.5 leading-relaxed">
+                    Alih-alih menyewa server mahal setiap bulan untuk sistem yang sebenarnya ringan, kami memakai kombinasi web statis dan layanan cloud yang tepat guna.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <!-- Card 1 -->
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs card-hover">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3.5 sm:mb-4">
-                        <i class="ph-duotone ph-piggy-bank text-2xl"></i>
+            <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-stone-200">
+                <!-- Item 1 -->
+                <div class="p-6 sm:p-8 border-r border-b border-stone-200 bg-white">
+                    <div class="flex items-center gap-2.5 text-emerald-800 mb-2.5">
+                        <i class="ph ph-piggy-bank text-xl" aria-hidden="true"></i>
+                        <h3 class="font-heading font-bold text-lg text-zinc-900">Tanpa Biaya Server Bulanan</h3>
                     </div>
-                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 mb-1.5 sm:mb-2">Tanpa Biaya Server Bulanan</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Hosting statis cepat &amp; stabil tanpa biaya sewa VPS/hosting bulanan. Cukup bayar jasa pembuatan (dan perpanjangan domain tahunan jika pakai domain khusus).
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Hosting statis cepat dan stabil tanpa tagihan sewa VPS atau cPanel bulanan. Anda cukup membayar jasa pembuatan sekali, ditambah perpanjangan domain tahunan bila memakai domain khusus.
                     </p>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs card-hover">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-3.5 sm:mb-4">
-                        <i class="ph-duotone ph-database text-2xl"></i>
+                <!-- Item 2 -->
+                <div class="p-6 sm:p-8 border-r border-b border-stone-200 bg-white">
+                    <div class="flex items-center gap-2.5 text-emerald-800 mb-2.5">
+                        <i class="ph ph-database text-xl" aria-hidden="true"></i>
+                        <h3 class="font-heading font-bold text-lg text-zinc-900">Google Sheets atau Firebase Real-Time</h3>
                     </div>
-                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 mb-1.5 sm:mb-2">Sheets atau Firebase Real-Time</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Kelola data semudah edit Excel lewat <strong>Google Sheets</strong>, atau gunakan <strong>Firebase</strong> untuk sistem yang butuh kecepatan tinggi dan akses serentak ratusan pengguna.
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Kelola data semudah mengedit tabel di <strong>Google Sheets</strong> untuk PPDB atau katalog, atau gunakan <strong>Firebase</strong> untuk ujian CBT dan aplikasi kasir yang diakses serentak banyak perangkat.
                     </p>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs card-hover">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3.5 sm:mb-4">
-                        <i class="ph-duotone ph-device-mobile text-2xl"></i>
+                <!-- Item 3 -->
+                <div class="p-6 sm:p-8 border-r border-b border-stone-200 bg-white">
+                    <div class="flex items-center gap-2.5 text-emerald-800 mb-2.5">
+                        <i class="ph ph-device-mobile text-xl" aria-hidden="true"></i>
+                        <h3 class="font-heading font-bold text-lg text-zinc-900">Mobile-First &amp; Ringan Dibuka</h3>
                     </div>
-                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 mb-1.5 sm:mb-2">Desain Mobile-First &amp; Ringan</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Tampilan responsif yang nyaman dibuka lewat smartphone maupun laptop. Kode bersih tanpa plugin berat sehingga loading halaman tetap ngebut.
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Dirancang untuk nyaman dipakai lewat HP maupun laptop. Kode bersih tanpa plugin berat sehingga halaman tetap responsif meski sinyal pengguna kurang stabil.
                     </p>
                 </div>
 
-                <!-- Card 4 -->
-                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs card-hover">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3.5 sm:mb-4">
-                        <i class="ph-duotone ph-rocket-launch text-2xl"></i>
+                <!-- Item 4 -->
+                <div class="p-6 sm:p-8 border-r border-b border-stone-200 bg-white">
+                    <div class="flex items-center gap-2.5 text-emerald-800 mb-2.5">
+                        <i class="ph ph-globe text-xl" aria-hidden="true"></i>
+                        <h3 class="font-heading font-bold text-lg text-zinc-900">Pendampingan Domain &amp; Google Search</h3>
                     </div>
-                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 mb-1.5 sm:mb-2">Pengerjaan Cepat &amp; Setup Domain</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Dibantu penuh mulai dari perencanaan struktur, pemasangan domain resmi (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.sch.id</code>, <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.com</code>, <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.id</code>), hingga pendaftaran Google Search.
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Dibantu penuh mulai dari struktur halaman, pengurusan berkas domain resmi (<code class="text-xs font-mono bg-stone-100 px-1.5 py-0.5 rounded">.sch.id</code>, <code class="text-xs font-mono bg-stone-100 px-1.5 py-0.5 rounded">.com</code>, <code class="text-xs font-mono bg-stone-100 px-1.5 py-0.5 rounded">.id</code>), hingga pendaftaran indeks Google Search.
                     </p>
                 </div>
             </div>
@@ -305,499 +452,739 @@
     </section>
 
     <!-- KATALOG JASA & FILTER KATEGORI INTERAKTIF -->
-    <section id="katalog" class="py-12 sm:py-20 bg-white border-y border-slate-200/70 scroll-mt-16">
+    <section id="katalog" class="py-14 sm:py-20 bg-[#f7f6f2] border-b border-stone-200 scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-8">
-                <span class="text-emerald-700 font-semibold text-xs uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full">Katalog Layanan</span>
-                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900 mt-3">Pilihan Website Siap Bangun</h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-2">Pilih kategori sesuai kebutuhan instansi, usaha, atau acara Anda. Klik tombol pesan untuk langsung terhubung ke WhatsApp.</p>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-8">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-emerald-800 mb-1.5">Katalog Layanan</p>
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl text-zinc-900">Pilihan Website &amp; Perkiraan Biaya Awal</h2>
+                    <p class="text-stone-600 text-sm sm:text-base mt-2">
+                        Pilih kategori sesuai kebutuhan instansi, usaha, atau acara Anda. Klik tombol pesan pada layanan yang sesuai untuk konsultasi langsung via WhatsApp.
+                    </p>
+                </div>
+                <p id="catalog-count" class="text-xs sm:text-sm font-medium text-stone-600 tabular-nums shrink-0"></p>
             </div>
 
             <!-- Search & Category Filter Bar -->
             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5 sm:gap-4 mb-6 sm:mb-8">
-                <!-- Category Tabs (Smooth horizontal scroll on mobile) -->
+                <!-- Category Tabs (default: Sekolah & Pendidikan) -->
                 <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1.5 md:pb-0 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
-                    <button data-category="all" class="filter-btn active whitespace-nowrap px-4 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-xs transition shrink-0">
-                        Semua Layanan
-                    </button>
-                    <button data-category="sekolah" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition shrink-0">
+                    <button type="button" data-category="sekolah" class="filter-btn active whitespace-nowrap px-4 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 text-white transition-colors shrink-0">
                         Sekolah &amp; Pendidikan
                     </button>
-                    <button data-category="umkm" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition shrink-0">
+                    <button type="button" data-category="umkm" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors shrink-0">
                         UMKM &amp; Bisnis
                     </button>
-                    <button data-category="acara" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition shrink-0">
+                    <button type="button" data-category="acara" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors shrink-0">
                         Acara &amp; Personal
                     </button>
-                    <button data-category="kostum" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition shrink-0">
+                    <button type="button" data-category="kostum" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors shrink-0">
                         Web Kostum
+                    </button>
+                    <button type="button" data-category="all" class="filter-btn whitespace-nowrap px-4 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition-colors shrink-0">
+                        Semua Layanan
                     </button>
                 </div>
 
-                <!-- Quick Search Input -->
-                <div class="relative w-full md:w-64">
-                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="service-search" placeholder="Cari layanan (misal: ujian, kasir)..." 
-                        class="w-full pl-10 pr-4 min-h-[44px] text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                <!-- Quick Search Input (accessible label) -->
+                <div class="relative w-full md:w-72">
+                    <label for="service-search" class="sr-only">Cari layanan website</label>
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500" aria-hidden="true"></i>
+                    <input type="text" id="service-search" placeholder="Cari layanan (misal: ujian, kasir)..."
+                        class="w-full pl-10 pr-4 min-h-[44px] text-sm bg-white border border-stone-300 rounded-lg text-zinc-900 placeholder:text-stone-400 transition-colors">
                 </div>
             </div>
 
-            <!-- Grid Kartu Layanan (Diisi dinamis oleh JS agar rapi & mudah di-filter) -->
-            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Grid Kartu Layanan -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                 <!-- Cards rendered via JavaScript -->
             </div>
 
             <!-- Empty State jika pencarian tidak ditemukan -->
-            <div id="empty-state" class="hidden text-center py-12 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300 mt-4">
-                <i class="ph-duotone ph-magnifying-glass text-4xl text-slate-400 mb-2"></i>
-                <p class="font-semibold text-slate-700">Layanan yang dicari tidak ditemukan</p>
-                <p class="text-sm text-slate-500 mt-1">Coba kata kunci lain atau ajukan pembuatan <strong>Web Kostum</strong> sesuai kebutuhan Anda.</p>
-                <button onclick="resetFilters()" class="mt-4 px-5 min-h-[44px] bg-emerald-600 text-white text-sm font-medium rounded-xl hover:bg-emerald-700 transition">
+            <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-xl border border-dashed border-stone-300 mt-4">
+                <i class="ph ph-magnifying-glass text-3xl text-stone-400 mb-2" aria-hidden="true"></i>
+                <p class="font-semibold text-zinc-900">Layanan yang dicari tidak ditemukan</p>
+                <p class="text-sm text-stone-600 mt-1">Coba kata kunci lain atau ajukan pembuatan <strong>Web Kostum</strong> sesuai alur kerja Anda.</p>
+                <button type="button" onclick="resetFilters()" class="mt-4 px-5 min-h-[44px] bg-emerald-800 text-white text-sm font-semibold rounded-lg hover:bg-emerald-900 transition-colors">
                     Tampilkan Semua Layanan
                 </button>
+            </div>
+
+            <!-- Paket Bundling Hemat (Sekolah, UMKM & Acara) -->
+            <div id="bundling" class="mt-10 pt-10 border-t border-stone-300/80">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                    <div>
+                        <p class="text-sm font-semibold text-emerald-800">Paket Bundling Hemat</p>
+                        <h3 class="font-heading font-bold text-xl sm:text-2xl text-zinc-900 mt-0.5">Gabungkan Layanan Terkait dengan Harga Lebih Ringan</h3>
+                    </div>
+                    <p class="text-xs text-stone-600">Lebih hemat dibandingkan memesan satu per satu.</p>
+                </div>
+                <div id="bundles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+                    <!-- Rendered via JS from CONFIG.bundles -->
+                </div>
             </div>
         </div>
     </section>
 
     <!-- PORTOFOLIO NYATA (LIVE DEMO) -->
-    <section id="portofolio" class="py-12 sm:py-20 bg-slate-50 scroll-mt-16">
+    <section id="portofolio" class="py-14 sm:py-20 bg-white border-b border-stone-200 scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
-                <div>
-                    <span class="text-emerald-700 font-semibold text-xs uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full">Bukti Karya (8 Proyek Live)</span>
-                    <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900 mt-3">Portofolio Nyata &amp; Live Demo</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">Kumpulan proyek nyata yang telah dibangun dan berjalan optimal untuk sekolah, UMKM kuliner &amp; ritel, media belajar, maupun acara personal. Klik tombol pada tiap kartu untuk melihat langsung versi live-nya.</p>
-                </div>
+            <div class="max-w-2xl mb-10 sm:mb-12">
+                <p class="text-sm font-semibold text-emerald-800 mb-1.5">Bukti Karya (8 Proyek Live)</p>
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-zinc-900">Portofolio Nyata &amp; Live Demo</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">
+                    Seluruh proyek di bawah dapat Anda buka dan uji langsung melalui tautan demo aktif untuk melihat performa serta tampilannya di perangkat Anda.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- Portfolio 1: Web Utama / Profil Sekolah -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-emerald-700 to-teal-900 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Profil Sekolah</span>
-                            <i class="ph-duotone ph-graduation-cap text-2xl text-emerald-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                                Sistem Aktif • Studi Kasus
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Web Utama SMK Wiraguna Limbangan</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-emerald-500/20 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/webutama/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Portal informasi resmi sekolah berisi profil jurusan, visi misi, galeri kegiatan, serta navigasi terpadu untuk calon siswa dan masyarakat.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md">SEO Ready</span>
-                                <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">Responsive</span>
+                    <!-- Mini UI Preview: Portal Sekolah -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="bg-emerald-900 text-white rounded-md px-2.5 py-2 flex items-center justify-between">
+                            <span class="text-[10px] font-bold tracking-tight">SMK WIRAGUNA</span>
+                            <span class="flex items-center gap-2 text-[9px] text-emerald-200">
+                                <span>Profil</span>
+                                <span>Jurusan</span>
+                                <span>Galeri</span>
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <div class="bg-white border border-stone-200 rounded p-1.5">
+                                <span class="block text-[9px] font-bold text-zinc-800">TKJ</span>
+                                <span class="block text-[8px] text-stone-500">Komputer</span>
+                            </div>
+                            <div class="bg-white border border-stone-200 rounded p-1.5">
+                                <span class="block text-[9px] font-bold text-zinc-800">TKR</span>
+                                <span class="block text-[8px] text-stone-500">Otomotif</span>
+                            </div>
+                            <div class="bg-white border border-stone-200 rounded p-1.5">
+                                <span class="block text-[9px] font-bold text-zinc-800">AKL</span>
+                                <span class="block text-[8px] text-stone-500">Akuntansi</span>
                             </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/webutama/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
+                        <div class="flex items-center justify-between text-[9px] text-stone-600">
+                            <span>Berita &amp; Agenda Sekolah</span>
+                            <span class="font-semibold text-emerald-800">Terindeks Google</span>
+                        </div>
                     </div>
-                </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Profil Sekolah</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Web Utama SMK Wiraguna Limbangan</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Portal informasi resmi sekolah berisi profil jurusan, visi misi, galeri kegiatan, dan navigasi terpadu untuk calon siswa.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">SEO Ready · Responsive</p>
+                            <a href="https://buatwr7-oss.github.io/webutama/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
                 <!-- Portfolio 2: Web Tata Tertib Siswa -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-teal-700 to-cyan-900 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Sistem Sekolah</span>
-                            <i class="ph-duotone ph-scales text-2xl text-teal-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-teal-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-teal-300"></span>
-                                Sistem Aktif • Studi Kasus
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Web Tata Tertib &amp; Poin Siswa</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-teal-400/20 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/Tatibsmkwilis/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Aplikasi pencatatan poin pelanggaran dan kedisiplinan siswa SMK Wiraguna Limbangan dengan rekap otomatis yang memudahkan guru BK &amp; wali kelas.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md">Rekap Poin</span>
-                                <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">Database Online</span>
+                    <!-- Mini UI Preview: Tabel Poin Siswa -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="flex items-center justify-between text-[10px] font-semibold text-zinc-800">
+                            <span>Rekap Poin Siswa</span>
+                            <span class="text-emerald-800 font-mono">Guru BK</span>
+                        </div>
+                        <div class="bg-white border border-stone-200 rounded-md divide-y divide-stone-100 text-[9px]">
+                            <div class="px-2 py-1.5 flex justify-between text-stone-500 font-medium">
+                                <span>Siswa / Kelas</span>
+                                <span>Poin</span>
+                            </div>
+                            <div class="px-2 py-1.5 flex justify-between text-zinc-800">
+                                <span>XI TKJ 1</span>
+                                <span class="font-mono font-semibold text-emerald-700">+15</span>
+                            </div>
+                            <div class="px-2 py-1.5 flex justify-between text-zinc-800">
+                                <span>X TKR 2</span>
+                                <span class="font-mono font-semibold text-amber-700">-10</span>
                             </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/Tatibsmkwilis/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
                     </div>
-                </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Sistem Sekolah</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Web Tata Tertib &amp; Poin Siswa</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Aplikasi pencatatan poin pelanggaran dan kedisiplinan siswa SMK Wiraguna Limbangan dengan rekap otomatis untuk guru BK dan wali kelas.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Rekap Poin · Database Online</p>
+                            <a href="https://buatwr7-oss.github.io/Tatibsmkwilis/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
                 <!-- Portfolio 3: Web SPMB / PPDB -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-emerald-800 to-green-950 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Penerimaan Siswa</span>
-                            <i class="ph-duotone ph-student text-2xl text-emerald-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                                Sistem Aktif • Studi Kasus
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Web SPMB / PPDB Siswa Baru</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-emerald-400/20 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/SPMB/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
+                    <!-- Mini UI Preview: Form PPDB -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-zinc-900">SPMB Online 2026</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Buka</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="bg-white border border-stone-200 rounded px-2 py-1 text-[9px] text-stone-500">Nama Calon Siswa</div>
+                            <div class="bg-white border border-stone-200 rounded px-2 py-1 text-[9px] text-stone-500">NISN / Asal Sekolah</div>
+                        </div>
+                        <div class="bg-emerald-800 text-white text-center rounded py-1 text-[9px] font-semibold">
+                            Kirim Formulir Pendaftaran
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Sistem Penerimaan Murid Baru (SPMB/PPDB) online yang memudahkan calon peserta didik mendaftar dan memantau informasi pendaftaran langsung dari HP.
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Penerimaan Siswa</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Web SPMB / PPDB Siswa Baru</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Sistem Penerimaan Murid Baru online yang memudahkan calon peserta didik mendaftar dan memantau informasi langsung dari HP.
                             </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md">Form Digital</span>
-                                <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">Mobile Friendly</span>
-                            </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/SPMB/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Form Digital · Mobile Friendly</p>
+                            <a href="https://buatwr7-oss.github.io/SPMB/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- Portfolio 4: Web Undangan Nikah & Wishlist Kado -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-amber-600 to-rose-800 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Undangan Digital</span>
-                            <i class="ph-duotone ph-gift text-2xl text-amber-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                                Live Demo • Siap Pakai
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Undangan Nikah &amp; Wishlist Kado</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-white/10 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/nikahan/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
+                    <!-- Mini UI Preview: Undangan & Wishlist -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="bg-white border border-stone-200 rounded-md p-2 text-center">
+                            <span class="block text-[8px] text-stone-500">Kepada Yth. Nama Tamu</span>
+                            <span class="block font-heading text-xs font-bold text-zinc-900 mt-0.5">Undangan Pernikahan</span>
+                        </div>
+                        <div class="bg-white border border-stone-200 rounded-md px-2.5 py-1.5 flex items-center justify-between text-[9px]">
+                            <span class="text-zinc-800 font-medium">Wishlist Kado</span>
+                            <span class="text-emerald-800 font-semibold">Stok Real-time</span>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Undangan pernikahan digital dengan kustom nama tamu via URL, ucapan doa, serta sistem pemilihan kado otomatis agar hadiah tidak dobel.
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Undangan Digital</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Undangan Nikah &amp; Wishlist Kado</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Undangan digital dengan kustom nama tamu via URL, ucapan doa, serta sistem pemilihan kado otomatis agar hadiah tidak dobel.
                             </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md">Google Sheets DB</span>
-                                <span class="text-[11px] font-medium bg-amber-50 text-amber-700 px-2.5 py-0.5 rounded-md">Stok Kado Real-time</span>
-                            </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/nikahan/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Google Sheets DB · Stok Kado</p>
+                            <a href="https://buatwr7-oss.github.io/nikahan/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- Portfolio 5: Web Menu Kedai & Order Digital -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-orange-600 to-red-800 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Kuliner &amp; UMKM</span>
-                            <i class="ph-duotone ph-bowl-food text-2xl text-orange-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-orange-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-orange-300"></span>
-                                Live Demo • Order Otomatis
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Web Menu Kedai &amp; Order Digital</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-orange-400/20 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/kedai/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Katalog menu digital untuk kedai makanan &amp; minuman dengan kustom topping, level pedas, hitung total otomatis, dan kirim pesanan rapi ke WhatsApp.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-orange-50 text-orange-700 px-2.5 py-0.5 rounded-md">Kustom Menu</span>
-                                <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md">WA Checkout</span>
+                    <!-- Mini UI Preview: Menu Kedai -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="bg-white border border-stone-200 rounded-md divide-y divide-stone-100 text-[9px]">
+                            <div class="px-2.5 py-1.5 flex justify-between">
+                                <span class="font-medium text-zinc-800">Kopi Susu Gula Aren</span>
+                                <span class="font-mono text-zinc-900">Rp18.000</span>
+                            </div>
+                            <div class="px-2.5 py-1.5 flex justify-between">
+                                <span class="font-medium text-zinc-800">Mie Pedas Level 3</span>
+                                <span class="font-mono text-zinc-900">Rp15.000</span>
                             </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/kedai/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
+                        <div class="bg-emerald-800 text-white rounded px-2.5 py-1.5 flex items-center justify-between text-[9px] font-semibold">
+                            <span>2 Item dipilih</span>
+                            <span>Checkout WA</span>
+                        </div>
                     </div>
-                </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Kuliner &amp; UMKM</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Web Menu Kedai &amp; Order Digital</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Katalog menu digital untuk kedai makanan dan minuman dengan kustom topping, level pedas, hitung total otomatis, dan kirim pesanan ke WhatsApp.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Kustom Menu · WA Checkout</p>
+                            <a href="https://buatwr7-oss.github.io/kedai/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
                 <!-- Portfolio 6: Web Katalog Toko & Apparel -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-sky-700 to-indigo-900 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Ritel &amp; UMKM</span>
-                            <i class="ph-duotone ph-t-shirt text-2xl text-sky-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
-                                Live Demo • E-Katalog Toko
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Web Katalog Toko &amp; Apparel</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-sky-400/20 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/toko/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Toko online &amp; katalog pakaian dengan filter merek/kualitas, pilihan ukuran, keranjang belanja, opsi kirim/ambil di tempat, dan checkout WhatsApp.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-md">Filter &amp; Ukuran</span>
-                                <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-md">Keranjang Belanja</span>
+                    <!-- Mini UI Preview: Katalog Toko -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="flex items-center gap-1.5 text-[9px]">
+                            <span class="px-2 py-0.5 rounded bg-zinc-900 text-white font-medium">Semua</span>
+                            <span class="px-2 py-0.5 rounded bg-white border border-stone-200 text-stone-600">M / L / XL</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-white border border-stone-200 rounded p-2">
+                                <span class="block text-[9px] font-semibold text-zinc-800">Jaket Canvas</span>
+                                <span class="block text-[8px] font-mono text-emerald-800 mt-0.5">Rp185.000</span>
+                            </div>
+                            <div class="bg-white border border-stone-200 rounded p-2">
+                                <span class="block text-[9px] font-semibold text-zinc-800">Kaos Combed</span>
+                                <span class="block text-[8px] font-mono text-emerald-800 mt-0.5">Rp75.000</span>
                             </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/toko/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
                     </div>
-                </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Ritel &amp; UMKM</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Web Katalog Toko &amp; Apparel</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Toko online dan katalog pakaian dengan filter merek/kualitas, pilihan ukuran, keranjang belanja, opsi kirim/ambil, dan checkout WhatsApp.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Filter &amp; Ukuran · Keranjang</p>
+                            <a href="https://buatwr7-oss.github.io/toko/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
                 <!-- Portfolio 7: Web Flashcard & Hafalan Kosakata Jepang -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-violet-700 to-purple-900 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Media Edukasi</span>
-                            <i class="ph-duotone ph-translate text-2xl text-violet-200"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-violet-200 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-violet-300"></span>
-                                Live Demo • Aplikasi Belajar
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Web Flashcard Kosakata Jepang</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-violet-400/20 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/kosakata/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
+                    <!-- Mini UI Preview: Flashcard Jepang -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-between select-none" aria-hidden="true">
+                        <div class="flex items-center justify-between text-[9px] text-stone-500">
+                            <span>Kartu Hafalan N5</span>
+                            <span class="font-mono">12 / 40</span>
+                        </div>
+                        <div class="bg-white border border-stone-200 rounded-md py-3 px-2 text-center">
+                            <span class="block text-sm font-bold text-zinc-900">食べる (たべる)</span>
+                            <span class="block text-[9px] text-emerald-800 mt-0.5">Makan</span>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Aplikasi belajar interaktif berbasis kartu hafalan (flashcard) untuk melatih penguasaan kosakata bahasa Jepang dengan tampilan UI yang bersih.
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Media Edukasi</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Web Flashcard Kosakata Jepang</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Aplikasi belajar interaktif berbasis kartu hafalan (flashcard) untuk melatih penguasaan kosakata bahasa Jepang dengan antarmuka yang fokus.
                             </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-violet-50 text-violet-700 px-2.5 py-0.5 rounded-md">Interaktif</span>
-                                <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">EdTech App</span>
-                            </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/kosakata/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Interaktif · EdTech App</p>
+                            <a href="https://buatwr7-oss.github.io/kosakata/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- Portfolio 8: Web Halaman Maintenance / Under Construction -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col card-hover">
-                    <div class="h-36 sm:h-40 bg-gradient-to-br from-slate-700 to-slate-900 p-5 flex flex-col justify-between text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between z-10">
-                            <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-lg">Templat Halaman</span>
-                            <i class="ph-duotone ph-cone text-2xl text-amber-300"></i>
-                        </div>
-                        <div class="z-10">
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-300 mb-0.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                Live Demo • Templat Siap Pakai
-                            </span>
-                            <h3 class="font-heading font-bold text-base leading-snug">Halaman Maintenance &amp; Coming Soon</h3>
-                        </div>
-                        <div class="w-28 h-28 rounded-full bg-white/10 absolute -bottom-8 -right-8"></div>
+                <article class="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col hover:border-stone-400 transition-colors">
+                    <div class="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+                        <i class="ph ph-lock-simple text-xs text-emerald-700 shrink-0" aria-hidden="true"></i>
+                        <span class="truncate">buatwr7-oss.github.io/maintenance/</span>
                     </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
+                    <!-- Mini UI Preview: Halaman Maintenance -->
+                    <div class="h-36 bg-[#f7f6f2] p-3.5 border-b border-stone-200 flex flex-col justify-center items-center text-center select-none" aria-hidden="true">
+                        <div class="bg-white border border-stone-200 rounded-md p-3 w-full">
+                            <span class="inline-block text-[9px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded mb-1">Pemeliharaan Sistem</span>
+                            <p class="text-[10px] font-bold text-zinc-900">Website Sedang Diperbarui</p>
+                            <p class="text-[8px] text-stone-500 mt-0.5">Info kontak tetap dapat dihubungi</p>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                                Halaman pemberitahuan profesional saat website sedang dalam tahap pembaruan sistem, migrasi server, atau persiapan peluncuran perdana.
+                            <p class="text-xs font-medium text-emerald-800 mb-1">Templat Halaman</p>
+                            <h3 class="font-heading font-bold text-base text-zinc-900 leading-snug mb-2">Halaman Maintenance &amp; Coming Soon</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                                Halaman pemberitahuan profesional saat website sedang dalam tahap pembaruan sistem, migrasi, atau persiapan peluncuran perdana.
                             </p>
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                <span class="text-[11px] font-medium bg-amber-50 text-amber-700 px-2.5 py-0.5 rounded-md">Clean UI</span>
-                                <span class="text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">Fast Load</span>
-                            </div>
                         </div>
-                        <a href="https://buatwr7-oss.github.io/maintenance/" target="_blank" rel="noopener noreferrer" 
-                            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-xl transition active:scale-95">
-                            <span>Buka Live Demo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
+                        <div>
+                            <p class="text-[11px] font-mono text-stone-500 mb-3">Ringan · Siap Pakai</p>
+                            <a href="https://buatwr7-oss.github.io/maintenance/" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-900 text-zinc-900 hover:text-white border border-stone-300 hover:border-zinc-900 text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors">
+                                <span>Buka Live Demo</span>
+                                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- SIMULASI KALKULATOR ESTIMASI & FORM KONSULTASI CEPAT -->
-    <section id="kalkulator" class="py-12 sm:py-20 bg-white border-t border-slate-200/70 scroll-mt-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-5 sm:p-10 lg:p-12 text-white shadow-xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-center">
-                    
-                    <!-- Left Column: Form Inputs -->
-                    <div class="lg:col-span-7 space-y-4 sm:space-y-5">
-                        <div>
-                            <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-emerald-700/80 text-emerald-200 px-3 py-1 rounded-full mb-2">Simulasi Biaya</span>
-                            <h2 class="font-heading font-bold text-xl sm:text-3xl leading-tight">Hitung Estimasi Biaya Website Anda</h2>
-                            <p class="text-emerald-100/90 text-xs sm:text-sm mt-1.5">Pilih spesifikasi di bawah untuk mendapatkan gambaran anggaran dan langsung kirim detailnya ke WhatsApp.</p>
-                        </div>
+    <!-- ALUR PEMESANAN, PERSIAPAN KLIEN, ADMINISTRASI & FAQ -->
+    <section id="cara-pesan" class="py-14 sm:py-20 bg-[#f7f6f2] border-b border-stone-200 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
 
-                        <!-- Input 1: Jenis Website -->
-                        <div>
-                            <label for="calc-type" class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">1. Pilih Jenis Website</label>
-                            <select id="calc-type" onchange="calculateEstimate()" 
-                                class="w-full bg-white text-slate-900 text-sm font-medium rounded-xl px-3.5 sm:px-4 min-h-[46px] focus:outline-none focus:ring-2 focus:ring-amber-400">
-                                <option value="undangan" data-price="200000" data-name="Web Undangan Nikah Digital & Wishlist">Web Undangan Nikah Digital &amp; Wishlist Kado (Mulai Rp200 rb)</option>
-                                <option value="ucapan" data-price="150000" data-name="Web Ucapan & Kado Digital Interaktif">Web Ucapan &amp; Kado Digital Interaktif (Mulai Rp150 rb)</option>
-                                <option value="menu" data-price="450000" data-name="Web Menu Digital & Order WhatsApp">Web Menu Digital &amp; Order WhatsApp UMKM (Mulai Rp450 rb)</option>
-                                <option value="landing" data-price="500000" data-name="Landing Page Promosi / Link-in-Bio">Landing Page Promosi / Katalog Toko (Mulai Rp500 rb)</option>
-                                <option value="booking" data-price="850000" data-name="Web Booking Jadwal / Reservasi">Web Booking Jadwal / Reservasi Jasa (Mulai Rp850 rb)</option>
-                                <option value="sekolah" data-price="1200000" data-name="Web Profil Sekolah + SEO">Web Profil Sekolah + Optimasi SEO (Mulai Rp1,2 jt)</option>
-                                <option value="ppdb" data-price="1200000" data-name="Web PPDB Online & Pengumuman Kelulusan">Web PPDB Online &amp; Pengumuman Kelulusan/SKL (Mulai Rp1,2 jt)</option>
-                                <option value="tatib" data-price="1500000" data-name="Web Tata Tertib & Poin Siswa">Web Tata Tertib &amp; Poin Siswa (Mulai Rp1,5 jt)</option>
-                                <option value="absensi" data-price="1500000" data-name="Web Absensi QR/GPS & Inventaris">Web Absensi Digital &amp; Inventaris Lab/Perpus (Mulai Rp1,5 jt)</option>
-                                <option value="kasir" data-price="1800000" data-name="Web Kasir (POS) & Stok Real-time">Web Kasir (POS) &amp; Pencatatan Stok (Mulai Rp1,8 jt)</option>
-                                <option value="cbt" data-price="2000000" data-name="Web Ujian Sekolah CBT">Web Ujian Sekolah CBT Anti-Lag (Mulai Rp2 jt)</option>
-                                <option value="kostum" data-price="1000000" data-name="Web Kostum Sesuai Kebutuhan">Web Kostum / Aplikasi Khusus (Mulai Rp1 jt)</option>
-                            </select>
-                        </div>
+            <!-- 1. Alur Pengerjaan 4 Langkah -->
+            <div>
+                <div class="max-w-2xl mb-7">
+                    <p class="text-sm font-semibold text-emerald-800 mb-1.5">Cara Pemesanan</p>
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl text-zinc-900">Alur Kerja Jelas dari Konsultasi hingga Serah Terima</h2>
+                    <p id="process-timeline-note" class="text-stone-600 text-sm sm:text-base mt-2">
+                        Estimasi pengerjaan mulai 1 jam hingga 7 hari kerja tergantung tingkat kustomisasi.
+                    </p>
+                </div>
 
-                        <!-- Input 2: Jenis Database -->
-                        <div>
-                            <label for="calc-db" class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">2. Kebutuhan Database &amp; Penyimpanan</label>
-                            <select id="calc-db" onchange="calculateEstimate()" 
-                                class="w-full bg-white text-slate-900 text-sm font-medium rounded-xl px-3.5 sm:px-4 min-h-[46px] focus:outline-none focus:ring-2 focus:ring-amber-400">
-                                <option value="none" data-addon="0" data-name="Tanpa Database (Konten Statis)">Tanpa Database / Konten Statis (+Rp0)</option>
-                                <option value="sheets" data-addon="150000" data-name="Google Sheets + Apps Script" selected>Google Sheets + Apps Script — Mudah Edit Ala Excel (+Rp150 rb)</option>
-                                <option value="firebase" data-addon="450000" data-name="Firebase Real-time Database & Auth">Firebase Real-time &amp; Sistem Login — Skala Besar/Serentak (+Rp450 rb)</option>
-                            </select>
-                        </div>
+                <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-stone-200 bg-white">
+                    <li class="p-5 sm:p-6 border-r border-b border-stone-200">
+                        <span class="font-mono text-xs font-semibold text-emerald-800">Langkah 1</span>
+                        <h3 class="font-heading font-bold text-base text-zinc-900 mt-1.5 mb-1.5">Konsultasi &amp; Cek Kebutuhan</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                            Diskusi gratis via WhatsApp untuk memilih layanan, mengecek kecocokan template, dan menyepakati batasan fitur.
+                        </p>
+                    </li>
+                    <li class="p-5 sm:p-6 border-r border-b border-stone-200">
+                        <span class="font-mono text-xs font-semibold text-emerald-800">Langkah 2</span>
+                        <h3 class="font-heading font-bold text-base text-zinc-900 mt-1.5 mb-1.5">Kirim Materi &amp; DP Awal</h3>
+                        <p id="process-dp-note" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                            Klien mengirim materi sesuai checklist, lalu melakukan DP 50% sebagai tanda jadi pengerjaan.
+                        </p>
+                    </li>
+                    <li class="p-5 sm:p-6 border-r border-b border-stone-200">
+                        <span class="font-mono text-xs font-semibold text-emerald-800">Langkah 3</span>
+                        <h3 class="font-heading font-bold text-base text-zinc-900 mt-1.5 mb-1.5">Uji Link Demo &amp; Revisi</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                            Anda menerima tautan preview untuk diuji langsung dari HP/laptop dan mengajukan revisi sesuai batas paket.
+                        </p>
+                    </li>
+                    <li class="p-5 sm:p-6 border-r border-b border-stone-200">
+                        <span class="font-mono text-xs font-semibold text-emerald-800">Langkah 4</span>
+                        <h3 class="font-heading font-bold text-base text-zinc-900 mt-1.5 mb-1.5">Pelunasan &amp; Serah Terima</h3>
+                        <p id="process-warranty-note" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                            Setelah pelunasan, seluruh akses Google Sheets/Firebase dan panduan diserahkan disertai garansi perbaikan bug 30 hari.
+                        </p>
+                    </li>
+                </ol>
+            </div>
 
-                        <!-- Input 3: Opsi Domain -->
+            <!-- 2. Checklist Yang Perlu Disiapkan Klien & Kejelasan Administrasi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                <!-- Left: Checklist Persiapan Klien -->
+                <div class="lg:col-span-7 bg-white border border-stone-200 rounded-xl p-5 sm:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
                         <div>
-                            <label for="calc-domain" class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">3. Pilihan Alamat Website (Domain)</label>
-                            <select id="calc-domain" onchange="calculateEstimate()" 
-                                class="w-full bg-white text-slate-900 text-sm font-medium rounded-xl px-3.5 sm:px-4 min-h-[46px] focus:outline-none focus:ring-2 focus:ring-amber-400">
-                                <option value="gratis" data-addon="0" data-name="Subdomain Gratis (hosting statis)">Subdomain Gratis — Tanpa Biaya Tahunan (+Rp0)</option>
-                                <option value="sch" data-addon="150000" data-name="Domain Resmi Sekolah (.sch.id)">Domain Resmi Sekolah .sch.id — Termasuk Bantuan Berkas (+Rp150 rb/thn)</option>
-                                <option value="com" data-addon="220000" data-name="Domain Kustom (.com / .id / .my.id)">Domain Kustom .com / .id (+Rp220 rb/thn)</option>
-                            </select>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-zinc-900">Yang Perlu Disiapkan Sebelum Mulai</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Centang poin yang sudah siap agar pengerjaan lebih cepat.</p>
                         </div>
-
-                        <!-- Optional Client Name / Instansi -->
-                        <div>
-                            <label for="calc-client" class="block text-xs font-semibold uppercase tracking-wider text-emerald-200 mb-1.5">4. Nama Anda / Nama Sekolah / Usaha (Opsional)</label>
-                            <input type="text" id="calc-client" placeholder="Contoh: Budi - Kedai Kopi Garut / SMPN 1..." 
-                                class="w-full bg-white/95 text-slate-900 placeholder:text-slate-400 text-sm rounded-xl px-3.5 sm:px-4 min-h-[46px] focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        </div>
+                        <span id="prep-progress" class="text-xs font-mono font-semibold text-emerald-800 shrink-0 tabular-nums">0 / 4 siap</span>
                     </div>
 
-                    <!-- Right Column: Result Summary Box -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-white text-slate-900 rounded-2xl p-5 sm:p-7 shadow-lg">
-                            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ringkasan Estimasi</p>
-                            <div class="mt-3 pb-4 border-b border-slate-100">
-                                <span class="text-xs text-slate-500 block">Estimasi Total Mulai Dari:</span>
-                                <div id="est-total" class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">
-                                    Rp350.000
-                                </div>
-                                <span class="inline-block mt-1.5 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">
-                                    *Bebas biaya sewa server bulanan
-                                </span>
+                    <div class="flex flex-wrap gap-2 my-4" role="tablist" aria-label="Kategori persiapan klien">
+                        <button type="button" data-prep="sekolah" onclick="setPrepTab('sekolah')" class="prep-tab-btn px-3.5 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-emerald-800 text-white transition-colors">
+                            Sekolah
+                        </button>
+                        <button type="button" data-prep="umkm" onclick="setPrepTab('umkm')" class="prep-tab-btn px-3.5 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors">
+                            UMKM &amp; Toko
+                        </button>
+                        <button type="button" data-prep="acara" onclick="setPrepTab('acara')" class="prep-tab-btn px-3.5 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors">
+                            Undangan &amp; Acara
+                        </button>
+                    </div>
+
+                    <ul id="prep-checklist" class="space-y-2.5 text-sm text-zinc-800">
+                        <!-- Rendered via JS -->
+                    </ul>
+                </div>
+
+                <!-- Right: Kepemilikan Akun & Administrasi + FAQ -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white border border-stone-200 rounded-xl p-5 sm:p-6">
+                        <h3 class="font-heading font-bold text-lg text-zinc-900 mb-3">Kepemilikan &amp; Administrasi</h3>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span>Akun Google Sheets, Firebase, dan domain didaftarkan atas nama sekolah atau pemilik usaha sendiri.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span>Biaya domain <code class="font-mono bg-stone-100 px-1 rounded">.sch.id</code> atau <code class="font-mono bg-stone-100 px-1 rounded">.com</code> dibayarkan transparan sesuai tarif registrar tahunan.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span id="admin-invoice-note">Tersedia nota / kuitansi PDF sederhana untuk arsip bendahara sekolah atau pembukuan UMKM.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-xl divide-y divide-stone-200">
+                        <div class="px-5 py-3.5">
+                            <h3 class="font-heading font-bold text-base text-zinc-900">Pertanyaan Umum (FAQ)</h3>
+                        </div>
+                        <details class="group px-5 py-3.5">
+                            <summary class="cursor-pointer font-medium text-sm text-zinc-900 flex items-center justify-between gap-2 list-none">
+                                <span>Apakah benar tanpa biaya server bulanan?</span>
+                                <i class="ph ph-caret-down text-stone-500 group-open:rotate-180 transition-transform shrink-0" aria-hidden="true"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
+                                Ya. Website berjalan di hosting statis gratis yang cepat dan stabil, sedangkan database memakai Google Sheets atau kuota gratis Firebase yang sudah cukup untuk kebutuhan sekolah dan UMKM.
+                            </p>
+                        </details>
+                        <details class="group px-5 py-3.5">
+                            <summary class="cursor-pointer font-medium text-sm text-zinc-900 flex items-center justify-between gap-2 list-none">
+                                <span>Bagaimana perpanjangan domain tahun depan?</span>
+                                <i class="ph ph-caret-down text-stone-500 group-open:rotate-180 transition-transform shrink-0" aria-hidden="true"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
+                                Jika memakai subdomain gratis, tidak ada biaya tahunan. Jika memakai domain <code class="font-mono bg-stone-100 px-1 rounded">.sch.id</code> atau <code class="font-mono bg-stone-100 px-1 rounded">.com</code>, Anda cukup membayar perpanjangan domain langsung ke registrar tiap tahun.
+                            </p>
+                        </details>
+                        <details class="group px-5 py-3.5">
+                            <summary class="cursor-pointer font-medium text-sm text-zinc-900 flex items-center justify-between gap-2 list-none">
+                                <span>Apakah data aman jika diedit sendiri?</span>
+                                <i class="ph ph-caret-down text-stone-500 group-open:rotate-180 transition-transform shrink-0" aria-hidden="true"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
+                                Aman. Anda mendapat panduan singkat cara menambah atau mengubah baris data di Google Sheets tanpa menyentuh kode program website.
+                            </p>
+                        </details>
+                        <details class="group px-5 py-3.5">
+                            <summary class="cursor-pointer font-medium text-sm text-zinc-900 flex items-center justify-between gap-2 list-none">
+                                <span>Bagaimana jika butuh revisi atau ada bug?</span>
+                                <i class="ph ph-caret-down text-stone-500 group-open:rotate-180 transition-transform shrink-0" aria-hidden="true"></i>
+                            </summary>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
+                                Revisi teks/data ringan disesuaikan dengan batas paket masing-masing layanan, dan perbaikan bug teknis ditangani gratis selama masa garansi setelah serah terima.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Ulasan Klien Nyata -->
+            <div id="ulasan" class="pt-4 border-t border-stone-300/80">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                    <div>
+                        <p class="text-sm font-semibold text-emerald-800">Ulasan Klien</p>
+                        <h3 class="font-heading font-bold text-xl text-zinc-900 mt-0.5">Tanggapan Pengguna</h3>
+                    </div>
+                    <p class="text-xs text-stone-600">Tanggapan dari proyek yang telah berjalan.</p>
+                </div>
+                <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Rendered via JS from CONFIG.testimonials -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SIMULASI KALKULATOR ESTIMASI & FORM KONSULTASI CEPAT -->
+    <section id="kalkulator" class="py-14 sm:py-20 bg-white scroll-mt-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl border border-stone-300 overflow-hidden bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12">
+
+                <!-- Left Column: Form Inputs -->
+                <div class="lg:col-span-7 bg-[#0b241c] text-white p-6 sm:p-9 space-y-5">
+                    <div>
+                        <p class="text-sm font-medium text-emerald-300 mb-1">Simulasi Anggaran</p>
+                        <h2 class="font-heading font-bold text-2xl sm:text-3xl leading-tight">Hitung Estimasi Biaya Website</h2>
+                        <p class="text-emerald-100/80 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                            Pilih spesifikasi di bawah untuk melihat rincian anggaran awal, lalu kirim langsung ke WhatsApp untuk diskusi penyesuaian fitur.
+                        </p>
+                        <p id="calc-jump-note" class="hidden mt-2 text-xs font-medium text-emerald-200 bg-emerald-900/70 border border-emerald-700/70 rounded-md px-3 py-1.5"></p>
+                    </div>
+
+                    <!-- Input 1: Jenis Website (1-to-1 dengan 17 layanan di SERVICES) -->
+                    <div>
+                        <label for="calc-type" class="block text-xs sm:text-sm font-medium text-emerald-100 mb-1.5">1. Pilih jenis website</label>
+                        <select id="calc-type" onchange="calculateEstimate()"
+                            class="w-full bg-white text-zinc-900 text-sm font-medium rounded-lg px-3.5 sm:px-4 min-h-[46px] border border-transparent">
+                            <option value="sekolah" data-price="750000" data-name="Web Profil Sekolah (+ SEO)">Web Profil Sekolah (+ SEO) (Mulai Rp750 rb)</option>
+                            <option value="ppdb" data-price="650000" data-name="Web SPMB / PPDB Online">Web SPMB / PPDB Online (Mulai Rp650 rb)</option>
+                            <option value="kelulusan" data-price="400000" data-name="Web Pengumuman Kelulusan & SKL">Web Pengumuman Kelulusan &amp; SKL (Mulai Rp400 rb)</option>
+                            <option value="cbt" data-price="1000000" data-name="Web Ujian Sekolah (CBT Firebase)">Web Ujian Sekolah (CBT Firebase) (Mulai Rp1 jt)</option>
+                            <option value="tatib" data-price="800000" data-name="Web Tata Tertib & Poin Siswa">Web Tata Tertib &amp; Poin Siswa (Mulai Rp800 rb)</option>
+                            <option value="absensi" data-price="650000" data-name="Web Absensi QR / GPS">Web Absensi QR / GPS (Mulai Rp650 rb)</option>
+                            <option value="inventaris" data-price="550000" data-name="Web Inventaris Lab / Perpus">Web Inventaris Lab / Perpus (Mulai Rp550 rb)</option>
+                            <option value="flashcard" data-price="200000" data-name="Web Flashcard / Media Belajar">Web Flashcard / Media Belajar (Mulai Rp200 rb)</option>
+                            <option value="menu" data-price="250000" data-name="Web Menu Kedai & Order WA">Web Menu Kedai &amp; Order WA (Mulai Rp250 rb)</option>
+                            <option value="toko" data-price="250000" data-name="Web Katalog Toko & Keranjang WA">Web Katalog Toko &amp; Keranjang WA (Mulai Rp250 rb)</option>
+                            <option value="kasir" data-price="850000" data-name="Web Kasir (POS) & Stok">Web Kasir (POS) &amp; Stok (Mulai Rp850 rb)</option>
+                            <option value="booking" data-price="450000" data-name="Web Booking Jadwal / Reservasi">Web Booking Jadwal / Reservasi (Mulai Rp450 rb)</option>
+                            <option value="landing" data-price="300000" data-name="Landing Page UMKM / Jasa">Landing Page UMKM / Jasa (Mulai Rp300 rb)</option>
+                            <option value="undangan" data-price="100000" data-name="Web Undangan Nikah & Wishlist" selected>Web Undangan Nikah &amp; Wishlist (Mulai Rp100 rb)</option>
+                            <option value="ucapan" data-price="75000" data-name="Ucapan Interaktif / Kado Digital">Ucapan Interaktif / Kado Digital (Mulai Rp75 rb)</option>
+                            <option value="bukutamu" data-price="200000" data-name="Web Buku Tamu & Check-in QR">Web Buku Tamu &amp; Check-in QR (Mulai Rp200 rb)</option>
+                            <option value="kostum" data-price="500000" data-name="Web Kostum (Sesuai Permintaan)">Web Kostum Sesuai Permintaan (Estimasi awal mulai Rp500 rb)</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 2: Jenis Database -->
+                    <div>
+                        <label for="calc-db" class="block text-xs sm:text-sm font-medium text-emerald-100 mb-1.5">2. Kebutuhan database &amp; penyimpanan</label>
+                        <select id="calc-db" onchange="calculateEstimate()"
+                            class="w-full bg-white text-zinc-900 text-sm font-medium rounded-lg px-3.5 sm:px-4 min-h-[46px] border border-transparent">
+                            <option value="none" data-addon="0" data-name="Tanpa Database (Konten Statis)">Tanpa Database / Konten Statis (+Rp0)</option>
+                            <option value="sheets" data-addon="75000" data-name="Google Sheets + Apps Script" selected>Google Sheets + Apps Script (mudah edit ala Excel, +Rp75 rb)</option>
+                            <option value="firebase" data-addon="250000" data-name="Firebase Real-time Database & Auth">Firebase Real-time &amp; Sistem Login (skala besar/serentak, +Rp250 rb)</option>
+                        </select>
+                    </div>
+
+                    <!-- Input 3: Opsi Domain -->
+                    <div>
+                        <label for="calc-domain" class="block text-xs sm:text-sm font-medium text-emerald-100 mb-1.5">3. Pilihan alamat website (domain)</label>
+                        <select id="calc-domain" onchange="calculateEstimate()"
+                            class="w-full bg-white text-zinc-900 text-sm font-medium rounded-lg px-3.5 sm:px-4 min-h-[46px] border border-transparent">
+                            <option value="gratis" data-addon="0" data-name="Subdomain Gratis (hosting statis)">Subdomain Gratis (tanpa biaya tahunan, +Rp0)</option>
+                            <option value="sch" data-addon="150000" data-name="Domain Resmi Sekolah (.sch.id)">Domain Resmi Sekolah .sch.id (estimasi +Rp150 rb-250 rb/thn ke registrar)</option>
+                            <option value="com" data-addon="220000" data-name="Domain Kustom (.com / .id / .my.id)">Domain Kustom .com / .id (+Rp220 rb/thn)</option>
+                        </select>
+                    </div>
+
+                    <!-- Optional Client Name / Instansi -->
+                    <div>
+                        <label for="calc-client" class="block text-xs sm:text-sm font-medium text-emerald-100 mb-1.5">4. Nama Anda, sekolah, atau usaha (opsional)</label>
+                        <input type="text" id="calc-client" placeholder="Contoh: Budi, Kedai Kopi Garut, atau SMPN 1..."
+                            class="w-full bg-white text-zinc-900 placeholder:text-stone-400 text-sm rounded-lg px-3.5 sm:px-4 min-h-[46px] border border-transparent">
+                    </div>
+                </div>
+
+                <!-- Right Column: Result Summary Sheet (flush architectural panel) -->
+                <div class="lg:col-span-5 bg-white text-zinc-900 p-6 sm:p-9 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-stone-200">
+                    <div>
+                        <p class="text-sm font-semibold text-emerald-800">Ringkasan Estimasi</p>
+                        <div class="mt-3 pb-5 border-b border-stone-200">
+                            <span id="est-total-caption" class="text-xs text-stone-500 block">Perkiraan total mulai dari:</span>
+                            <div id="est-total" class="font-heading font-extrabold text-3xl sm:text-4xl text-zinc-900 mt-1 tabular-nums">
+                                Rp175.000
                             </div>
-
-                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 my-5">
-                                <li class="flex items-start gap-2">
-                                    <i class="ph-fill ph-check-circle text-emerald-600 text-base shrink-0 mt-0.5"></i>
-                                    <span id="summary-type">Web Undangan Nikah Digital &amp; Wishlist</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="ph-fill ph-check-circle text-emerald-600 text-base shrink-0 mt-0.5"></i>
-                                    <span id="summary-db">Google Sheets + Apps Script</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="ph-fill ph-check-circle text-emerald-600 text-base shrink-0 mt-0.5"></i>
-                                    <span id="summary-domain">Subdomain Gratis (hosting statis)</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="ph-fill ph-check-circle text-emerald-600 text-base shrink-0 mt-0.5"></i>
-                                    <span>Panduan pengelolaan &amp; garansi perbaikan bug</span>
-                                </li>
-                            </ul>
-
-                            <button onclick="sendEstimateToWA()" 
-                                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm min-h-[48px] px-5 rounded-xl shadow-md shadow-emerald-600/20 transition active:scale-95">
-                                <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                                <span>Kirim Detail ke WhatsApp</span>
-                            </button>
-                            <p class="text-[11px] text-center text-slate-400 mt-3">
-                                Harga bersifat estimasi awal dan dapat disesuaikan dengan kerumitan fitur.
+                            <p class="mt-1.5 text-xs font-medium text-emerald-800">
+                                Bebas biaya sewa server bulanan
                             </p>
                         </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-stone-700 my-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span id="summary-type">Web Undangan Nikah Digital &amp; Wishlist</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span id="summary-db">Google Sheets + Apps Script</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span id="summary-domain">Subdomain Gratis (hosting statis)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-fill ph-check-circle text-emerald-700 text-base shrink-0 mt-0.5" aria-hidden="true"></i>
+                                <span id="summary-warranty">Panduan pengelolaan &amp; garansi perbaikan bug 30 hari</span>
+                            </li>
+                        </ul>
                     </div>
 
+                    <div>
+                        <button type="button" onclick="sendEstimateToWA()"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm min-h-[48px] px-5 rounded-lg transition-colors active:translate-y-px">
+                            <i class="ph-fill ph-whatsapp-logo text-xl" aria-hidden="true"></i>
+                            <span>Kirim Detail ke WhatsApp</span>
+                        </button>
+                        <p class="text-xs text-stone-500 mt-3 leading-relaxed">
+                            Harga bersifat estimasi awal dan dapat disesuaikan dengan detail fitur yang dibutuhkan.
+                        </p>
+                    </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-slate-900 text-slate-300 pt-12 pb-24 sm:pb-12 border-t border-slate-800">
+    <footer class="bg-zinc-900 text-stone-300 pt-12 pb-24 sm:pb-12 border-t border-zinc-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-zinc-800">
                 <!-- Col 1 -->
                 <div>
                     <div class="flex items-center gap-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-                            <i class="ph-bold ph-code text-lg"></i>
-                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-heading font-extrabold text-base" aria-hidden="true">
+                            N
+                        </span>
                         <span class="font-heading font-bold text-lg text-white">Nayana Web Studio</span>
                     </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
+                    <p class="text-sm text-stone-400 leading-relaxed">
                         Jasa pembuatan website modern, ringan, dan hemat biaya operasional. Solusi digital praktis untuk sekolah, UMKM, acara spesial, dan kebutuhan web kostum.
                     </p>
                 </div>
 
                 <!-- Col 2 -->
                 <div>
-                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-3">Layanan Populer</h4>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li><a href="#katalog" class="hover:text-emerald-400 transition">Web Profil Sekolah (.sch.id) &amp; SEO</a></li>
-                        <li><a href="#katalog" class="hover:text-emerald-400 transition">Web Ujian Sekolah (CBT) Firebase</a></li>
-                        <li><a href="#katalog" class="hover:text-emerald-400 transition">Web Kasir (POS) &amp; Menu Digital UMKM</a></li>
-                        <li><a href="#katalog" class="hover:text-emerald-400 transition">Web Undangan Nikah &amp; Wishlist Kado</a></li>
+                    <h4 class="font-heading font-bold text-white text-sm mb-3">Layanan Populer</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><a href="#katalog" class="hover:text-emerald-300 transition-colors">Web Profil Sekolah (.sch.id) &amp; SEO</a></li>
+                        <li><a href="#katalog" class="hover:text-emerald-300 transition-colors">Web Ujian Sekolah (CBT) Firebase</a></li>
+                        <li><a href="#katalog" class="hover:text-emerald-300 transition-colors">Web Kasir (POS) &amp; Menu Digital UMKM</a></li>
+                        <li><a href="#katalog" class="hover:text-emerald-300 transition-colors">Web Undangan Nikah &amp; Wishlist Kado</a></li>
                     </ul>
                 </div>
 
                 <!-- Col 3 -->
                 <div>
-                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-3">Lokasi &amp; Kontak</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
+                    <h4 class="font-heading font-bold text-white text-sm mb-3">Lokasi &amp; Kontak</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
                         <li class="flex items-start gap-2.5">
-                            <i class="ph-fill ph-map-pin text-emerald-500 text-lg shrink-0 mt-0.5"></i>
-                            <span>Garut, Jawa Barat — Melayani pemesanan &amp; konsultasi seluruh Indonesia secara online.</span>
+                            <i class="ph-fill ph-map-pin text-emerald-400 text-lg shrink-0 mt-0.5" aria-hidden="true"></i>
+                            <span>Garut, Jawa Barat. Melayani pemesanan &amp; konsultasi seluruh Indonesia secara online.</span>
                         </li>
                         <li class="flex items-center gap-2.5">
-                            <i class="ph-fill ph-whatsapp-logo text-emerald-500 text-lg shrink-0"></i>
-                            <button onclick="openDirectWA('Halo Nayana Web Studio, saya ingin konsultasi pembuatan website.')" class="hover:text-white underline decoration-emerald-600 underline-offset-4 min-h-[36px]">
+                            <i class="ph-fill ph-whatsapp-logo text-emerald-400 text-lg shrink-0" aria-hidden="true"></i>
+                            <button type="button" onclick="openDirectWA('Halo Nayana Web Studio, saya ingin konsultasi pembuatan website.')" class="hover:text-white underline decoration-emerald-500 underline-offset-4 min-h-[36px]">
                                 Hubungi via WhatsApp
                             </button>
                         </li>
@@ -805,18 +1192,18 @@
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400 text-center sm:text-left">
                 <p>&copy; <span id="current-year"></span> Nayana Web Studio. Hak Cipta Dilindungi.</p>
-                <p class="text-slate-500">Dikembangkan oleh Ahmad Qabil Jaelani &bull; Garut, Jawa Barat</p>
+                <p>Dikembangkan oleh Ahmad Qabil Jaelani, Garut, Jawa Barat</p>
             </div>
         </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON (Ringkas di HP, lengkap di Desktop) -->
-    <button onclick="openDirectWA('Halo tim Nayana Web Studio, saya melihat katalog jasa web Anda dan ingin bertanya.')" 
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <button type="button" onclick="openDirectWA('Halo tim Nayana Web Studio, saya melihat katalog jasa web Anda dan ingin bertanya.')"
         aria-label="Chat WhatsApp Nayana Web Studio"
-        class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-lg shadow-emerald-900/30 transition transform hover:scale-105 active:scale-95">
-        <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+        class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-lg transition-colors active:translate-y-px">
+        <i class="ph-fill ph-whatsapp-logo text-2xl" aria-hidden="true"></i>
         <span class="text-sm font-semibold hidden sm:inline">Tanya Nayana</span>
     </button>
 
@@ -854,147 +1241,284 @@
             icon.classList.add('ph-list');
         }
 
-        // Data lengkap 12 layanan sesuai spesifikasi
+        // Tutup drawer mobile saat menekan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const menu = document.getElementById('mobile-menu');
+                if (menu && !menu.classList.contains('hidden')) {
+                    closeMobileMenu();
+                    document.getElementById('mobile-menu-btn').focus();
+                }
+            }
+        });
+
+        // Data lengkap 17 layanan (1 web per 1 tawaran jasa, sinkron dengan kalkulator)
         const SERVICES = [
+            // --- SEKOLAH & PENDIDIKAN (8 layanan) ---
             {
                 id: "profil-sekolah",
+                calcKey: "sekolah",
+                defaultDb: "none",
                 category: "sekolah",
                 categoryLabel: "Sekolah & Pendidikan",
-                title: "Web Profil Sekolah + SEO",
-                desc: "Website informasi resmi sekolah lengkap dengan profil jurusan, berita, galeri, serta pendaftaran indeks Google Search Console (Contoh: smkwiraguna.sch.id).",
+                title: "Web Profil Sekolah (+ SEO)",
+                desc: "Website resmi sekolah (profil, jurusan, berita/galeri) dan indeks Google Search. Belum termasuk biaya beli domain .sch.id (~Rp150 rb-Rp250 rb/thn langsung ke registrar).",
                 tech: ["HTML/JS", "Domain .sch.id", "SEO Ready"],
-                price: "Mulai Rp1.000.000",
+                price: "Rp750.000 - Rp1,2 jt",
                 icon: "ph-graduation-cap"
             },
             {
-                id: "cbt-ujian",
+                id: "ppdb-online",
+                calcKey: "ppdb",
+                defaultDb: "sheets",
                 category: "sekolah",
                 categoryLabel: "Sekolah & Pendidikan",
-                title: "Web Ujian Sekolah (CBT)",
-                desc: "Sistem ujian online ringan dan anti-lag untuk akses serentak ratusan siswa. Dilengkapi timer otomatis, acak soal & opsi, serta deteksi pindah tab.",
+                title: "Web SPMB / PPDB Online",
+                desc: "Formulir pendaftaran siswa baru berbasis template /SPMB/ yang terhubung ke Google Sheets/Firebase, disesuaikan nama sekolah, logo, dan kolom data.",
+                tech: ["Google Sheets", "Apps Script"],
+                price: "Rp650.000 - Rp1,2 jt",
+                icon: "ph-student"
+            },
+            {
+                id: "kelulusan-skl",
+                calcKey: "kelulusan",
+                defaultDb: "sheets",
+                category: "sekolah",
+                categoryLabel: "Sekolah & Pendidikan",
+                title: "Web Pengumuman Kelulusan & SKL",
+                desc: "Halaman cek kelulusan online berbasis input NISN/nomor peserta lengkap dengan unduh atau cetak Surat Keterangan Lulus (SKL) PDF standar.",
+                tech: ["Google Sheets", "Cetak SKL PDF"],
+                price: "Rp400.000 - Rp750.000",
+                icon: "ph-certificate"
+            },
+            {
+                id: "cbt-ujian",
+                calcKey: "cbt",
+                defaultDb: "firebase",
+                category: "sekolah",
+                categoryLabel: "Sekolah & Pendidikan",
+                title: "Web Ujian Sekolah (CBT Firebase)",
+                desc: "Sistem ujian pilihan ganda dengan timer, acak soal/opsi, dan deteksi pindah tab. Mencakup pengaturan Firebase serta simulasi trafik serentak agar aman saat ujian.",
                 tech: ["Firebase Real-Time", "Anti-Cheating"],
-                price: "Mulai Rp2.000.000",
+                price: "Rp1 jt - Rp1,8 jt",
                 icon: "ph-exam"
             },
             {
                 id: "tatib-siswa",
+                calcKey: "tatib",
+                defaultDb: "sheets",
                 category: "sekolah",
                 categoryLabel: "Sekolah & Pendidikan",
                 title: "Web Tata Tertib & Poin Siswa",
-                desc: "Sistem pencatatan pelanggaran dan poin prestasi siswa yang memudahkan guru BK dan wali kelas memantau kedisiplinan serta rekap otomatis.",
+                desc: "Menggunakan struktur Sheets/Firebase siap pakai (/Tatibsmkwilis/), disesuaikan nama sekolah, logo, dan kolom pencatatan poin kedisiplinan siswa untuk guru BK.",
                 tech: ["Google Sheets", "Firebase"],
-                price: "Mulai Rp1.500.000",
+                price: "Rp800.000 - Rp1,5 jt",
                 icon: "ph-scales"
             },
             {
-                id: "ppdb-kelulusan",
+                id: "absensi-qr",
+                calcKey: "absensi",
+                defaultDb: "sheets",
                 category: "sekolah",
                 categoryLabel: "Sekolah & Pendidikan",
-                title: "Web PPDB Online & Kelulusan / SKL",
-                desc: "Formulir pendaftaran siswa baru online serta halaman pengumuman kelulusan berbasis input NISN lengkap dengan unduh Surat Keterangan Lulus digital.",
-                tech: ["Google Sheets", "Apps Script"],
-                price: "Mulai Rp1.200.000",
-                icon: "ph-student"
-            },
-            {
-                id: "absensi-inventaris",
-                category: "sekolah",
-                categoryLabel: "Sekolah & Pendidikan",
-                title: "Web Absensi QR/GPS & Inventaris",
-                desc: "Presensi digital guru/siswa menggunakan scan QR atau validasi koordinat GPS sekolah, serta pendataan peminjaman alat laboratorium atau buku perpustakaan.",
-                tech: ["Google Sheets", "Firebase"],
-                price: "Mulai Rp1.500.000",
+                title: "Web Absensi QR / GPS",
+                desc: "Presensi harian guru atau siswa menggunakan scan QR atau validasi 1 titik koordinat GPS sekolah dengan rekap otomatis ke Google Sheets.",
+                tech: ["Google Sheets", "QR / GPS"],
+                price: "Rp650.000 - Rp1,2 jt",
                 icon: "ph-qr-code"
             },
             {
-                id: "menu-digital",
+                id: "inventaris-lab",
+                calcKey: "inventaris",
+                defaultDb: "sheets",
+                category: "sekolah",
+                categoryLabel: "Sekolah & Pendidikan",
+                title: "Web Inventaris Lab / Perpus",
+                desc: "Pendataan barang laboratorium, peralatan praktik, atau peminjaman buku perpustakaan dengan pencatatan status pinjam-kembali ke Google Sheets.",
+                tech: ["Google Sheets", "Rekap Stok"],
+                price: "Rp550.000 - Rp1 jt",
+                icon: "ph-books"
+            },
+            {
+                id: "flashcard-edukasi",
+                calcKey: "flashcard",
+                defaultDb: "none",
+                category: "sekolah",
+                categoryLabel: "Sekolah & Pendidikan",
+                title: "Web Flashcard / Media Belajar",
+                desc: "Aplikasi kartu hafalan interaktif seperti demo /kosakata/ untuk latihan kosakata bahasa, rumus, atau materi kuis siswa agar mudah diakses dari HP.",
+                tech: ["HTML/JS Interaktif", "Mobile-First"],
+                price: "Rp200.000 - Rp400.000",
+                icon: "ph-translate"
+            },
+
+            // --- UMKM & BISNIS (5 layanan) ---
+            {
+                id: "menu-kedai",
+                calcKey: "menu",
+                defaultDb: "sheets",
                 category: "umkm",
                 categoryLabel: "UMKM & Bisnis",
-                title: "Web Menu Digital & Order WhatsApp",
-                desc: "Katalog menu digital untuk kafe, kedai, atau rumah makan. Pelanggan pilih menu, total harga terhitung otomatis, lalu format pesanan terkirim ke WA kasir.",
+                title: "Web Menu Kedai & Order WA",
+                desc: "Sudah ada template (/kedai/) untuk kafe atau rumah makan (pilihan topping/level pedas, hitung total, kirim order ke WA). Input awal maks. 15-20 menu; sisanya edit di Sheets.",
                 tech: ["Google Sheets", "WA Checkout"],
-                price: "Mulai Rp450.000",
+                price: "Rp250.000 - Rp450.000",
                 icon: "ph-coffee"
             },
             {
-                id: "kasir-pos",
+                id: "katalog-toko",
+                calcKey: "toko",
+                defaultDb: "sheets",
                 category: "umkm",
                 categoryLabel: "UMKM & Bisnis",
-                title: "Web Kasir (POS) & Stok Real-Time",
-                desc: "Aplikasi kasir berbasis browser untuk toko, kedai, atau bengkel. Mencatat transaksi harian, stok keluar-masuk, dan laporan omzet real-time di HP pemilik.",
-                tech: ["Firebase Real-Time", "Multi-Device"],
-                price: "Mulai Rp1.800.000",
+                title: "Web Katalog Toko & Keranjang WA",
+                desc: "Sudah ada template (/toko/) untuk ritel/apparel dengan filter kategori, pilihan ukuran, keranjang belanja, dan checkout WA. Input awal maks. 15-20 produk.",
+                tech: ["Google Sheets", "Keranjang WA"],
+                price: "Rp250.000 - Rp450.000",
+                icon: "ph-t-shirt"
+            },
+            {
+                id: "kasir-pos",
+                calcKey: "kasir",
+                defaultDb: "firebase",
+                category: "umkm",
+                categoryLabel: "UMKM & Bisnis",
+                title: "Web Kasir (POS) & Stok",
+                desc: "Aplikasi kasir browser untuk mencatat transaksi harian, stok masuk-keluar, dan laporan omzet real-time di HP. Termasuk setup database awal serta panduan untuk kasir/pemilik.",
+                tech: ["Firebase Real-Time", "Setup + Panduan"],
+                price: "Rp850.000 - Rp1,5 jt",
                 icon: "ph-cash-register"
             },
             {
                 id: "booking-reservasi",
+                calcKey: "booking",
+                defaultDb: "sheets",
                 category: "umkm",
                 categoryLabel: "UMKM & Bisnis",
                 title: "Web Booking Jadwal / Reservasi",
-                desc: "Sistem pemesanan jadwal online untuk rental kendaraan, barbershop, studio foto, atau klinik. Slot jam yang sudah dipesan otomatis terkunci.",
+                desc: "Sistem pemesanan jadwal untuk 1 lokasi usaha (barbershop, studio, rental, klinik). Slot jam yang terisi terkunci otomatis dan terhubung ke WA.",
                 tech: ["Firebase Real-Time", "Google Sheets"],
-                price: "Mulai Rp850.000",
+                price: "Rp450.000 - Rp750.000",
                 icon: "ph-calendar-check"
             },
             {
                 id: "landing-bio",
+                calcKey: "landing",
+                defaultDb: "none",
                 category: "umkm",
                 categoryLabel: "UMKM & Bisnis",
-                title: "Landing Page & Link-in-Bio Toko",
-                desc: "Halaman promosi produk/jasa berkonversi tinggi serta halaman profil bisnis pengganti Linktree untuk bio Instagram/TikTok dengan galeri produk.",
+                title: "Landing Page UMKM / Jasa",
+                desc: "1 halaman profil usaha atau Link-in-Bio toko lengkap dengan galeri produk/layanan, Google Maps lokasi usaha, dan tombol konsultasi langsung ke WhatsApp.",
                 tech: ["HTML/JS Cepat", "Mobile-First"],
-                price: "Mulai Rp400.000",
+                price: "Rp300.000 - Rp500.000",
                 icon: "ph-storefront"
             },
+
+            // --- ACARA & PERSONAL (3 layanan) ---
             {
                 id: "undangan-nikah",
+                calcKey: "undangan",
+                defaultDb: "sheets",
                 category: "acara",
                 categoryLabel: "Acara & Personal",
-                title: "Web Undangan Nikah & Wishlist Kado",
-                desc: "Undangan digital dengan kustom nama tamu otomatis via URL, RSVP ucapan doa, dan daftar kado yang otomatis berkurang stoknya saat dipilih tamu.",
+                title: "Web Undangan Nikah & Wishlist",
+                desc: "Pakai template yang sudah ada (/nikahan/), hanya ganti data, foto, link kado, dan RSVP doa ke Sheets. Maksimal 2x revisi teks.",
                 tech: ["Google Sheets", "Live Demo Ready"],
-                price: "Mulai Rp200.000",
+                price: "Rp100.000 - Rp175.000",
                 icon: "ph-heart"
             },
             {
                 id: "ucapan-kado",
+                calcKey: "ucapan",
+                defaultDb: "none",
                 category: "acara",
                 categoryLabel: "Acara & Personal",
-                title: "Web Ucapan & Kado Digital Interaktif",
-                desc: "Halaman spesial beranimasi untuk kado ulang tahun, anniversary, atau wisuda lengkap dengan galeri kenangan, musik latar, dan pesan interaktif.",
-                tech: ["Animasi Interaktif", "Custom Tema"],
-                price: "Mulai Rp150.000",
+                title: "Ucapan Interaktif / Kado Digital",
+                desc: "Pengerjaan cepat (< 1 jam) berbasis template siap pakai: tinggal ganti nama, tanggal, foto, musik latar, dan pesan spesial.",
+                tech: ["Template Interaktif", "Pengerjaan < 1 Jam"],
+                price: "Rp75.000 - Rp150.000",
                 icon: "ph-confetti"
             },
             {
-                id: "buku-tamu-kostum",
+                id: "buku-tamu-qr",
+                calcKey: "bukutamu",
+                defaultDb: "sheets",
+                category: "acara",
+                categoryLabel: "Acara & Personal",
+                title: "Web Buku Tamu & Check-in QR",
+                desc: "Registrasi kehadiran tamu acara, seminar, atau resepsi dengan scan QR Code sehingga daftar hadir otomatis tercatat rapi di Google Sheets.",
+                tech: ["Google Sheets", "Scan QR"],
+                price: "Rp200.000 - Rp400.000",
+                icon: "ph-qr-code"
+            },
+
+            // --- WEB KOSTUM (1 layanan fleksibel) ---
+            {
+                id: "web-kostum",
+                calcKey: "kostum",
+                defaultDb: "sheets",
                 category: "kostum",
                 categoryLabel: "Web Kostum",
-                title: "Web Buku Tamu QR & Web Kostum",
-                desc: "Sistem registrasi tamu acara berbasis scan QR Code, web layanan surat desa/RT, atau aplikasi web kostum lainnya sesuai alur kerja Anda.",
-                tech: ["Google Sheets", "Firebase", "Custom"],
-                price: "Mulai Rp750.000",
+                title: "Web Kostum Sesuai Permintaan",
+                desc: "Pembuatan web khusus di luar paket standar (seperti layanan surat desa/RT, sistem internal komunitas, atau alur kerja khusus). Biaya menyesuaikan fitur yang diminta pembeli.",
+                tech: ["Custom Alur Kerja", "Google Sheets / Firebase"],
+                price: "Sesuai Permintaan",
                 icon: "ph-wrench"
             }
         ];
 
-        let currentCategory = 'all';
+        let currentCategory = 'sekolah';
         let currentSearch = '';
+
+        // Sinkronkan filter kategori & pencarian ke URL agar bisa dibagikan
+        function syncFilterURL() {
+            const url = new URL(window.location.href);
+            if (currentCategory && currentCategory !== 'all') {
+                url.searchParams.set('kategori', currentCategory);
+            } else {
+                url.searchParams.delete('kategori');
+            }
+            if (currentSearch.trim()) {
+                url.searchParams.set('cari', currentSearch.trim());
+            } else {
+                url.searchParams.delete('cari');
+            }
+            window.history.replaceState({}, '', url);
+        }
+
+        function applyFilterButtonUI(category) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isMatch = b.getAttribute('data-category') === category;
+                if (isMatch) {
+                    b.classList.add('bg-emerald-800', 'text-white', 'border-transparent');
+                    b.classList.remove('bg-white', 'border', 'border-stone-300', 'text-stone-700', 'hover:bg-stone-100');
+                } else {
+                    b.classList.remove('bg-emerald-800', 'text-white', 'border-transparent');
+                    b.classList.add('bg-white', 'border', 'border-stone-300', 'text-stone-700', 'hover:bg-stone-100');
+                }
+            });
+        }
 
         // Render kartu layanan
         function renderServices() {
             const grid = document.getElementById('services-grid');
             const emptyState = document.getElementById('empty-state');
-            
+            const countLabel = document.getElementById('catalog-count');
+
             const filtered = SERVICES.filter(item => {
                 const matchCat = currentCategory === 'all' || item.category === currentCategory;
                 const query = currentSearch.toLowerCase().trim();
-                const matchSearch = !query || 
-                    item.title.toLowerCase().includes(query) || 
+                const matchSearch = !query ||
+                    item.title.toLowerCase().includes(query) ||
                     item.desc.toLowerCase().includes(query) ||
+                    item.categoryLabel.toLowerCase().includes(query) ||
                     item.tech.some(t => t.toLowerCase().includes(query));
                 return matchCat && matchSearch;
             });
+
+            if (countLabel) {
+                countLabel.textContent = `Menampilkan ${filtered.length} dari ${SERVICES.length} layanan`;
+            }
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -1004,49 +1528,39 @@
 
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(service => {
-                const techBadges = service.tech.map(t => {
-                    const isFirebase = t.toLowerCase().includes('firebase');
-                    const isSheets = t.toLowerCase().includes('sheets');
-                    let badgeClass = "bg-slate-100 text-slate-700";
-                    if (isFirebase) badgeClass = "bg-amber-50 text-amber-800 border border-amber-200/70";
-                    if (isSheets) badgeClass = "bg-emerald-50 text-emerald-800 border border-emerald-200/70";
-                    return `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${badgeClass}">${t}</span>`;
-                }).join('');
-
+                const techText = service.tech.join(' · ');
                 const waMessage = `Halo Nayana Web Studio, saya tertarik untuk pesan/tanya layanan *${service.title}* (${service.price}). Boleh minta info detailnya?`;
 
                 return `
-                    <div class="bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between card-hover">
+                    <article class="bg-white rounded-xl border border-stone-200 p-5 sm:p-6 flex flex-col justify-between hover:border-stone-400 transition-colors">
                         <div>
-                            <div class="flex items-start justify-between gap-3 mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                                    <i class="ph-duotone ${service.icon} text-2xl"></i>
-                                </div>
-                                <span class="text-[11px] font-semibold text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-full">
-                                    ${service.categoryLabel}
+                            <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-stone-100">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800">
+                                    <i class="ph ${service.icon} text-base" aria-hidden="true"></i>
+                                    <span>${service.categoryLabel}</span>
                                 </span>
+                                <span class="font-heading font-bold text-sm text-zinc-900 tabular-nums">${service.price}</span>
                             </div>
 
-                            <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">${service.title}</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-4">${service.desc}</p>
-
-                            <div class="flex flex-wrap gap-1.5 mb-5">
-                                ${techBadges}
-                            </div>
+                            <h3 class="font-heading font-bold text-lg text-zinc-900 mb-2">${service.title}</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-4">${service.desc}</p>
                         </div>
 
-                        <div class="pt-4 border-t border-slate-200/80">
-                            <div class="flex items-baseline justify-between mb-3.5">
-                                <span class="text-xs text-slate-500">Estimasi biaya:</span>
-                                <span class="font-heading font-bold text-base text-emerald-800">${service.price}</span>
+                        <div class="pt-3.5 border-t border-stone-100">
+                            <p class="text-[11px] font-mono text-stone-500 mb-3.5">${techText}</p>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="selectInCalculator('${service.calcKey}', '${service.defaultDb}')"
+                                    class="px-3.5 min-h-[44px] rounded-lg border border-stone-300 bg-stone-50 hover:bg-stone-200 text-zinc-800 text-xs sm:text-sm font-medium transition-colors shrink-0">
+                                    Simulasi
+                                </button>
+                                <button type="button" onclick="openDirectWA('${waMessage.replace(/'/g, "\\'")}')"
+                                    class="group flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-800 text-zinc-900 hover:text-white border border-stone-300 hover:border-emerald-800 text-xs sm:text-sm font-semibold min-h-[44px] px-3.5 rounded-lg transition-colors active:translate-y-px">
+                                    <i class="ph-fill ph-whatsapp-logo text-lg text-emerald-700 group-hover:text-white transition-colors" aria-hidden="true"></i>
+                                    <span>Pesan via WA</span>
+                                </button>
                             </div>
-                            <button onclick="openDirectWA('${waMessage.replace(/'/g, "\\'")}')" 
-                                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold min-h-[44px] px-4 rounded-xl shadow-xs transition active:scale-95">
-                                <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-                                <span>Pesan / Tanya via WhatsApp</span>
-                            </button>
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
@@ -1054,21 +1568,21 @@
         // Event listener tombol filter kategori
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-emerald-600', 'text-white', 'shadow-xs');
-                    b.classList.add('bg-slate-100', 'text-slate-700');
-                });
-                btn.classList.remove('bg-slate-100', 'text-slate-700');
-                btn.classList.add('bg-emerald-600', 'text-white', 'shadow-xs');
-                
                 currentCategory = btn.getAttribute('data-category');
+                applyFilterButtonUI(currentCategory);
+                syncFilterURL();
                 renderServices();
             });
         });
 
-        // Event listener kolom pencarian
+        // Event listener kolom pencarian (cari ke semua kategori saat mengetik)
         document.getElementById('service-search').addEventListener('input', (e) => {
             currentSearch = e.target.value;
+            if (currentSearch.trim() !== '' && currentCategory !== 'all') {
+                currentCategory = 'all';
+                applyFilterButtonUI('all');
+            }
+            syncFilterURL();
             renderServices();
         });
 
@@ -1076,15 +1590,8 @@
             currentCategory = 'all';
             currentSearch = '';
             document.getElementById('service-search').value = '';
-            document.querySelectorAll('.filter-btn').forEach((b, idx) => {
-                if (idx === 0) {
-                    b.classList.add('bg-emerald-600', 'text-white', 'shadow-xs');
-                    b.classList.remove('bg-slate-100', 'text-slate-700');
-                } else {
-                    b.classList.remove('bg-emerald-600', 'text-white', 'shadow-xs');
-                    b.classList.add('bg-slate-100', 'text-slate-700');
-                }
-            });
+            applyFilterButtonUI('all');
+            syncFilterURL();
             renderServices();
         }
 
@@ -1113,6 +1620,13 @@
             document.getElementById('summary-type').textContent = selectedType.getAttribute('data-name');
             document.getElementById('summary-db').textContent = selectedDb.getAttribute('data-name');
             document.getElementById('summary-domain').textContent = selectedDomain.getAttribute('data-name');
+
+            const captionEl = document.getElementById('est-total-caption');
+            if (captionEl) {
+                captionEl.textContent = typeSelect.value === 'kostum'
+                    ? 'Estimasi awal (harga final menyesuaikan permintaan):'
+                    : 'Perkiraan total mulai dari:';
+            }
         }
 
         // Kirim hasil kalkulator ke WhatsApp
@@ -1147,9 +1661,226 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
+        // Pilih layanan dari kartu katalog langsung ke kalkulator
+        function selectInCalculator(calcKey, defaultDb) {
+            const typeSelect = document.getElementById('calc-type');
+            const dbSelect = document.getElementById('calc-db');
+            const jumpNote = document.getElementById('calc-jump-note');
+            const kalkulator = document.getElementById('kalkulator');
+
+            if (typeSelect && calcKey) {
+                typeSelect.value = calcKey;
+            }
+            if (dbSelect && defaultDb) {
+                dbSelect.value = defaultDb;
+            }
+            calculateEstimate();
+
+            if (jumpNote && typeSelect) {
+                const selectedName = typeSelect.options[typeSelect.selectedIndex].getAttribute('data-name');
+                jumpNote.textContent = `Layanan "${selectedName}" sudah dipilih otomatis. Silakan sesuaikan opsi database atau domain.`;
+                jumpNote.classList.remove('hidden');
+            }
+
+            if (kalkulator) {
+                kalkulator.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Render Paket Bundling dari CONFIG.bundles
+        function renderBundles() {
+            const grid = document.getElementById('bundles-grid');
+            if (!grid || !Array.isArray(CONFIG.bundles)) return;
+
+            grid.innerHTML = CONFIG.bundles.map((bundle, idx) => {
+                const waText = `Halo ${CONFIG.brandName}, saya tertarik dengan *${bundle.title}* (${bundle.bundlePrice}). Boleh minta detail rinciannya?`;
+                const colSpan = idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
+                const savingsBadge = bundle.savings
+                    ? `<span class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">${bundle.savings}</span>`
+                    : '';
+
+                return `
+                    <article class="${colSpan} bg-white rounded-xl border border-stone-200 p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-xs font-semibold text-emerald-800">${bundle.badge}</span>
+                                ${savingsBadge}
+                            </div>
+                            <h4 class="font-heading font-bold text-lg text-zinc-900 mb-1.5">${bundle.title}</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-4">${bundle.desc}</p>
+                        </div>
+                        <div class="pt-3.5 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs text-stone-500 line-through block tabular-nums">Normal ${bundle.normalPrice}</span>
+                                <span class="font-heading font-bold text-lg text-zinc-900 tabular-nums">${bundle.bundlePrice}</span>
+                            </div>
+                            <button type="button" onclick="openDirectWA('${waText.replace(/'/g, "\\'")}')"
+                                class="inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold min-h-[44px] px-4 rounded-lg transition-colors shrink-0">
+                                <i class="ph-fill ph-whatsapp-logo text-base" aria-hidden="true"></i>
+                                <span>Tanya Paket Ini</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Data Checklist Persiapan Klien
+        const PREP_CHECKLIST = {
+            sekolah: [
+                "Logo sekolah format PNG/SVG dan nama resmi sekolah",
+                "Daftar profil singkat, visi misi, jurusan, dan foto kegiatan",
+                "File Excel / CSV data siswa atau daftar poin tata tertib (bila pakai sistem sekolah)",
+                "Dokumen persyaratan domain .sch.id (SK pendirian / surat permohonan kepala sekolah)"
+            ],
+            umkm: [
+                "Logo atau nama usaha dan alamat titik Google Maps",
+                "Daftar 15-20 menu atau produk awal lengkap dengan harga & varian",
+                "Foto produk yang rapi (maks. 1-2 foto per produk unggulan)",
+                "Nomor WhatsApp aktif kasir/admin penerima pesanan"
+            ],
+            acara: [
+                "Data lengkap nama acara, nama mempelai/penerima, tanggal, dan jam",
+                "Tautan lokasi Google Maps tempat acara berlangsung",
+                "Maksimal 8-10 foto galeri (atau link musik latar untuk kado digital)",
+                "Daftar wishlist kado / nomor rekening atau alamat kirim kado (jika diperlukan)"
+            ]
+        };
+
+        let activePrepTab = 'sekolah';
+        const prepCheckedState = { sekolah: {}, umkm: {}, acara: {} };
+
+        function setPrepTab(tabKey) {
+            if (!PREP_CHECKLIST[tabKey]) return;
+            activePrepTab = tabKey;
+            document.querySelectorAll('.prep-tab-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-prep') === tabKey;
+                if (isMatch) {
+                    btn.classList.add('bg-emerald-800', 'text-white');
+                    btn.classList.remove('bg-stone-100', 'text-stone-700', 'hover:bg-stone-200');
+                } else {
+                    btn.classList.remove('bg-emerald-800', 'text-white');
+                    btn.classList.add('bg-stone-100', 'text-stone-700', 'hover:bg-stone-200');
+                }
+            });
+            renderPrepChecklist();
+        }
+
+        function togglePrepItem(index) {
+            prepCheckedState[activePrepTab][index] = !prepCheckedState[activePrepTab][index];
+            updatePrepProgress();
+        }
+
+        function updatePrepProgress() {
+            const items = PREP_CHECKLIST[activePrepTab] || [];
+            const checkedCount = items.filter((_, idx) => prepCheckedState[activePrepTab][idx]).length;
+            const progressEl = document.getElementById('prep-progress');
+            if (progressEl) {
+                progressEl.textContent = `${checkedCount} / ${items.length} siap`;
+            }
+        }
+
+        function renderPrepChecklist() {
+            const listEl = document.getElementById('prep-checklist');
+            if (!listEl) return;
+            const items = PREP_CHECKLIST[activePrepTab] || [];
+            listEl.innerHTML = items.map((text, idx) => {
+                const checked = !!prepCheckedState[activePrepTab][idx];
+                const inputId = `prep-${activePrepTab}-${idx}`;
+                return `
+                    <li>
+                        <label for="${inputId}" class="flex items-start gap-3 p-3 rounded-lg border border-stone-200 hover:bg-stone-50 cursor-pointer transition-colors">
+                            <input type="checkbox" id="${inputId}" ${checked ? 'checked' : ''} onchange="togglePrepItem(${idx})"
+                                class="mt-0.5 w-4 h-4 accent-emerald-800 rounded shrink-0">
+                            <span class="text-xs sm:text-sm text-zinc-800 leading-relaxed">${text}</span>
+                        </label>
+                    </li>
+                `;
+            }).join('');
+            updatePrepProgress();
+        }
+
+        // Render Ulasan Klien dari CONFIG.testimonials
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonials-grid');
+            if (!grid || !Array.isArray(CONFIG.testimonials)) return;
+
+            grid.innerHTML = CONFIG.testimonials.map(item => {
+                const tag = item.isPlaceholder
+                    ? '<span class="text-[11px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Placeholder</span>'
+                    : '';
+                const roleLine = item.role
+                    ? `<span class="block text-xs font-normal text-stone-600 mt-0.5">${item.role}</span>`
+                    : '';
+                return `
+                    <blockquote class="bg-white border border-stone-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-xs font-medium text-emerald-800">${item.project}</span>
+                                ${tag}
+                            </div>
+                            <p class="text-sm text-stone-700 leading-relaxed">"${item.quote}"</p>
+                        </div>
+                        <footer class="mt-4 pt-3 border-t border-stone-100 text-xs font-semibold text-zinc-900">
+                            <span>${item.clientName}</span>
+                            ${roleLine}
+                        </footer>
+                    </blockquote>
+                `;
+            }).join('');
+        }
+
         // Inisialisasi awal saat halaman dimuat
         document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const catParam = params.get('kategori');
+            const searchParam = params.get('cari');
+
+            if (catParam && ['all', 'sekolah', 'umkm', 'acara', 'kostum'].includes(catParam)) {
+                currentCategory = catParam;
+            } else if (searchParam) {
+                currentCategory = 'all';
+            }
+            applyFilterButtonUI(currentCategory);
+
+            if (searchParam) {
+                currentSearch = searchParam;
+                document.getElementById('service-search').value = searchParam;
+            }
+
+            // Sinkronkan teks dinamis dari CONFIG
+            const slotEl = document.getElementById('hero-slot-status');
+            if (slotEl && CONFIG.slotStatus) slotEl.textContent = CONFIG.slotStatus;
+
+            const timelineEl = document.getElementById('process-timeline-note');
+            if (timelineEl && CONFIG.timelineRange) {
+                timelineEl.textContent = `Estimasi pengerjaan ${CONFIG.timelineRange}.`;
+            }
+
+            const dpEl = document.getElementById('process-dp-note');
+            if (dpEl && CONFIG.dpScheme) {
+                dpEl.textContent = `Klien mengirim materi sesuai checklist, dengan skema ${CONFIG.dpScheme}.`;
+            }
+
+            const warrantyProcessEl = document.getElementById('process-warranty-note');
+            if (warrantyProcessEl && CONFIG.warrantyText) {
+                warrantyProcessEl.textContent = `Seluruh akses Google Sheets/Firebase dan panduan diserahkan disertai ${CONFIG.warrantyText.toLowerCase()}.`;
+            }
+
+            const summaryWarrantyEl = document.getElementById('summary-warranty');
+            if (summaryWarrantyEl && CONFIG.warrantyText) {
+                summaryWarrantyEl.textContent = `Panduan pengelolaan & ${CONFIG.warrantyText.toLowerCase()}`;
+            }
+
+            const invoiceEl = document.getElementById('admin-invoice-note');
+            if (invoiceEl && CONFIG.invoiceNote) {
+                invoiceEl.textContent = CONFIG.invoiceNote + '.';
+            }
+
             renderServices();
+            renderBundles();
+            renderPrepChecklist();
+            renderTestimonials();
             calculateEstimate();
         });
     </script>
